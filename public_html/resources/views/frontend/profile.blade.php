@@ -450,8 +450,11 @@
                             <div class="card text-center border-0 shadow-sm h-100 kepsek-card">
                                 <div class="card-body d-flex flex-column align-items-center justify-content-start p-2.5">
                                     <div class="w-100 rounded bg-slate-100 d-flex align-items-center justify-content-center overflow-hidden mb-2" style="aspect-ratio: 150 / 190; background-color: #f1f5f9 !important;">
-                                        @if($principal->photo_path)
-                                            <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($principal->photo_path) }}" alt="Foto {{ $principal->name }}" class="w-100 h-100" style="object-fit: cover;">
+                                        @php
+                                            $principalImageUrl = $principal->photo_path ? \App\Helpers\ImageOptimizer::getImageUrl($principal->photo_path, false) : false;
+                                        @endphp
+                                        @if($principalImageUrl)
+                                            <img src="{{ $principalImageUrl }}" alt="Foto {{ $principal->name }}" class="w-100 h-100" style="object-fit: cover;">
                                         @else
                                             <div class="text-center py-4">
                                                 <i class="fas fa-user-tie text-slate-400" style="font-size: 3rem; color: #94a3b8 !important;"></i>

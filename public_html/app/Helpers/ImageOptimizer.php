@@ -175,14 +175,27 @@ class ImageOptimizer
         // Clean up common prefix issues
         $cleanPath = ltrim($path, '/');
         
+        $relativeStoragePath = '';
         if (str_starts_with($cleanPath, 'public/')) {
-            return asset('storage/' . substr($cleanPath, 7));
+            $relativeStoragePath = substr($cleanPath, 7);
+        } elseif (str_starts_with($cleanPath, 'storage/')) {
+            $relativeStoragePath = substr($cleanPath, 8);
+        } else {
+            $relativeStoragePath = $cleanPath;
         }
 
-        if (str_starts_with($cleanPath, 'storage/')) {
-            return asset($cleanPath);
+        // Determine actual file path to check existence
+        $appStoragePath = storage_path('app/public/' . $relativeStoragePath);
+        $publicStoragePath = public_path('storage/' . $relativeStoragePath);
+
+        if (file_exists($appStoragePath) || file_exists($publicStoragePath)) {
+            return asset('storage/' . $relativeStoragePath);
         }
 
-        return asset('storage/' . $cleanPath);
+        // If file doesn't exist, return fallback or a default placeholder
+        if ($fallback === false) {
+            return false;
+        }
+        return $fallback ? (filter_var($fallback, FILTER_VALIDATE_URL) ? $fallback : asset($fallback)) : 'https://placehold.co/400x400/f1f5f9/94a3b8?text=No+Image';
     }
 }
