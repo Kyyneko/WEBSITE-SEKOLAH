@@ -67,7 +67,7 @@
                                         <td class="align-middle">
                                             <div class="w-12 h-14 rounded-md border bg-slate-50 d-flex align-items-center justify-content-center overflow-hidden shadow-sm">
                                                 @if($principal->photo_path)
-                                                    <img src="{{ asset('storage/' . str_replace('public/', '', $principal->photo_path)) }}" alt="Foto {{ $principal->name }}" class="w-full h-full object-cover">
+                                                    <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($principal->photo_path) }}" alt="Foto {{ $principal->name }}" class="w-full h-full object-cover">
                                                 @else
                                                     <i class="fas fa-user-tie text-slate-300 text-lg"></i>
                                                 @endif

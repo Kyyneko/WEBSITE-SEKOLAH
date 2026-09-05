@@ -84,7 +84,7 @@
                                         <td class="align-middle">
                                             <div class="w-16 h-12 rounded-md border bg-slate-50 d-flex align-items-center justify-content-center overflow-hidden shadow-sm">
                                                 @if($achievement->photo_path)
-                                                    <img src="{{ asset('storage/' . str_replace('public/', '', $achievement->photo_path)) }}" alt="Foto {{ $achievement->title }}" class="w-full h-full object-cover">
+                                                    <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($achievement->photo_path) }}" alt="Foto {{ $achievement->title }}" class="w-full h-full object-cover">
                                                 @else
                                                     <div class="w-full h-full d-flex align-items-center justify-content-center bg-slate-100 text-slate-300">
                                                         <i class="fas fa-trophy text-lg"></i>

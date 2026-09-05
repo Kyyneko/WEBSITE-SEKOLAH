@@ -82,14 +82,7 @@
                         <div class="gallery-grid" id="galleryGrid">
                             @foreach($galleries as $photo)
                                 @php
-                                    $photoPath = $photo->photo_path;
-                                    if (str_starts_with($photoPath, 'public/gallery_photos/')) {
-                                        $imageUrl = asset('storage/' . str_replace('public/', '', $photoPath));
-                                    } elseif (str_starts_with($photoPath, 'gallery_photos/')) {
-                                        $imageUrl = asset('storage/' . $photoPath);
-                                    } else {
-                                        $imageUrl = asset('storage/' . str_replace('public/', '', $photoPath));
-                                    }
+                                    $imageUrl = \App\Helpers\ImageOptimizer::getImageUrl($photo->photo_path);
                                 @endphp
                                 <div class="gallery-item" data-category="{{ Str::slug($photo->category) }}">
                                     <div class="gallery-card">

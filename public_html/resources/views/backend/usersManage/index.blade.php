@@ -50,7 +50,11 @@
                                         </td>
                                         <td class="align-middle">
                                             <div class="d-flex align-items-center gap-2">
-                                                <div class="mgmt-avatar">{{ strtoupper(substr($user->name, 0, 1)) }}</div>
+                                                @if($user->photo_path)
+                                                    <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($user->photo_path) }}" class="rounded-circle object-cover" style="width: 32px; height: 32px;" alt="{{ $user->name }}">
+                                                @else
+                                                    <div class="mgmt-avatar">{{ strtoupper(substr($user->name, 0, 1)) }}</div>
+                                                @endif
                                                 <span style="font-weight:600;font-size:0.84rem;">{{ $user->name }}</span>
                                             </div>
                                         </td>

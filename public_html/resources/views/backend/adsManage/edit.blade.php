@@ -131,7 +131,7 @@
                                     <p class="text-muted small mb-2">
                                         <i class="fas fa-eye mr-1"></i>Foto saat ini:
                                     </p>
-                                    <img src="{{ asset('storage/' . $ad->photo_path) }}" 
+                                    <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($ad->photo_path) }}" 
                                          alt="Current Photo"
                                          class="img-thumbnail"
                                          style="max-width: 300px; max-height: 200px; object-fit: cover;">

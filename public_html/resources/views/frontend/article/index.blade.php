@@ -231,7 +231,7 @@
                             <div class="article-card-image position-relative overflow-hidden">
                                 @php $photos = $article->photo_path ? (is_array($article->photo_path) ? $article->photo_path : json_decode($article->photo_path, true)) : []; @endphp
                                 @if(count($photos) > 0)
-                                    <img src="{{ asset('storage/' . str_replace('public/', '', $photos[0])) }}" alt="{{ $article->title }}">
+                                    <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($photos[0]) }}" alt="{{ $article->title }}">
                                 @else
                                     <div class="d-flex align-items-center justify-content-center w-100 h-100" style="min-height: 210px; background: linear-gradient(135deg,#1e3a5f,#2563eb);">
                                         <i class="fas fa-newspaper text-white-50" style="font-size: 2.5rem;"></i>

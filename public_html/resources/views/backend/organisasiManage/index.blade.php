@@ -55,17 +55,7 @@
                                                 @if($photoCount > 0)
                                                     @php
                                                         $firstPhoto = $photos[0];
-                                                        if (str_starts_with($firstPhoto, 'public/organisasi_photos/')) {
-                                                            $imageUrl = asset('storage/' . str_replace('public/', '', $firstPhoto));
-                                                        } elseif (str_starts_with($firstPhoto, 'public/image/')) {
-                                                            $imageUrl = asset(str_replace('public/', '', $firstPhoto));
-                                                        } elseif (str_starts_with($firstPhoto, 'organisasi_photos/')) {
-                                                            $imageUrl = asset('storage/' . $firstPhoto);
-                                                        } elseif (str_starts_with($firstPhoto, 'image/')) {
-                                                            $imageUrl = asset($firstPhoto);
-                                                        } else {
-                                                            $imageUrl = asset('storage/' . $firstPhoto);
-                                                        }
+                                                        $imageUrl = \App\Helpers\ImageOptimizer::getImageUrl($firstPhoto);
                                                     @endphp
                                                     <div style="position:relative;display:inline-block;">
                                                         <img src="{{ $imageUrl }}" alt="{{ $organisasi->nama }}" 

@@ -570,15 +570,15 @@
             <div class="carousel-inner">
                 <div class="carousel-item active position-relative">
                     <div class="overlay"></div>
-                    <img src="{{ ($settings->hero_photo_1 && file_exists(public_path('storage/' . str_replace('public/', '', $settings->hero_photo_1)))) ? asset('storage/' . str_replace('public/', '', $settings->hero_photo_1)) : asset('image/homePic/3.jpg') }}" class="d-block w-100" alt="Kegiatan Sekolah">
+                    <img src="{{ $settings->hero_photo_1 ? \App\Helpers\ImageOptimizer::getImageUrl($settings->hero_photo_1) : asset('image/homePic/3.jpg') }}" class="d-block w-100" alt="Kegiatan Sekolah">
                 </div>
                 <div class="carousel-item position-relative">
                     <div class="overlay"></div>
-                    <img src="{{ ($settings->hero_photo_2 && file_exists(public_path('storage/' . str_replace('public/', '', $settings->hero_photo_2)))) ? asset('storage/' . str_replace('public/', '', $settings->hero_photo_2)) : asset('image/homePic/2.jpg') }}" class="d-block w-100" alt="Lingkungan Sekolah">
+                    <img src="{{ $settings->hero_photo_2 ? \App\Helpers\ImageOptimizer::getImageUrl($settings->hero_photo_2) : asset('image/homePic/2.jpg') }}" class="d-block w-100" alt="Lingkungan Sekolah">
                 </div>
                 <div class="carousel-item position-relative">
                     <div class="overlay"></div>
-                    <img src="{{ ($settings->hero_photo_3 && file_exists(public_path('storage/' . str_replace('public/', '', $settings->hero_photo_3)))) ? asset('storage/' . str_replace('public/', '', $settings->hero_photo_3)) : asset('image/homePic/1.jpg') }}" class="d-block w-100" alt="Prestasi Siswa">
+                    <img src="{{ $settings->hero_photo_3 ? \App\Helpers\ImageOptimizer::getImageUrl($settings->hero_photo_3) : asset('image/homePic/1.jpg') }}" class="d-block w-100" alt="Prestasi Siswa">
                 </div>
             </div>
         </div>
@@ -669,7 +669,7 @@
                     <div class="principal-card">
                         <div class="principal-content">
                             <div class="d-flex align-items-center mb-3">
-                                <div style="width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.2) url('{{ $settings->kepsek_photo_path ? asset('storage/' . str_replace('public/', '', $settings->kepsek_photo_path)) : 'https://ui-avatars.com/api/?name=' . urlencode($settings->kepsek_name) . '&background=random' }}') center/cover; border: 3px solid rgba(255,255,255,0.4); margin-right: 1rem;"></div>
+                                <div style="width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.2) url('{{ $settings->kepsek_photo_path ? \App\Helpers\ImageOptimizer::getImageUrl($settings->kepsek_photo_path) : 'https://ui-avatars.com/api/?name=' . urlencode($settings->kepsek_name) . '&background=random' }}') center/cover; border: 3px solid rgba(255,255,255,0.4); margin-right: 1rem;"></div>
                                 <div>
                                     <h5 class="mb-1 fw-bold">{{ $settings->kepsek_name }}</h5>
                                     <p class="mb-0 text-white-50" style="font-size: 0.85rem;">Kepala {{ $settings->school_name }}</p>
@@ -723,7 +723,7 @@
                                             <div class="article-img-container">
                                                 @php $photos = $article->photo_path ? (is_array($article->photo_path) ? $article->photo_path : json_decode($article->photo_path, true)) : []; @endphp
                                                 @if(count($photos) > 0 && file_exists(public_path('storage/' . str_replace('public/', '', $photos[0]))))
-                                                    <img src="{{ asset('storage/' . str_replace('public/', '', $photos[0])) }}" class="card-img-top" alt="{{ $article->title }}">
+                                                    <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($photos[0]) }}" class="card-img-top" alt="{{ $article->title }}">
                                                 @else
                                                     <div class="card-img-top d-flex align-items-center justify-content-center" style="height:180px;background:linear-gradient(135deg,#1e3a5f,#2563eb);">
                                                         <i class="fas fa-newspaper" style="font-size:2.5rem;color:rgba(255,255,255,0.3);"></i>
@@ -776,7 +776,7 @@
                                                         <div class="article-img-container">
                                                             @php $photos = $article->photo_path ? (is_array($article->photo_path) ? $article->photo_path : json_decode($article->photo_path, true)) : []; @endphp
                                                             @if(count($photos) > 0 && file_exists(public_path('storage/' . str_replace('public/', '', $photos[0]))))
-                                                                <img src="{{ asset('storage/' . str_replace('public/', '', $photos[0])) }}" class="card-img-top" alt="{{ $article->title }}">
+                                                                <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($photos[0]) }}" class="card-img-top" alt="{{ $article->title }}">
                                                             @else
                                                                 <div class="card-img-top d-flex align-items-center justify-content-center" style="height:180px;background:linear-gradient(135deg,#1e3a5f,#2563eb);">
                                                                     <i class="fas fa-newspaper" style="font-size:2.5rem;color:rgba(255,255,255,0.3);"></i>
@@ -855,7 +855,7 @@
                             <a href="{{ $ad->link ?? '#' }}" target="_blank" class="text-decoration-none">
                                 <div class="card ads-card">
                                      @if($ad->photo_path && file_exists(public_path('storage/' . str_replace('public/', '', $ad->photo_path))))
-                                         <img src="{{ asset('storage/' . str_replace('public/', '', $ad->photo_path)) }}" class="card-img-top" alt="{{ $ad->title }}">
+                                         <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($ad->photo_path) }}" class="card-img-top" alt="{{ $ad->title }}">
                                      @else
                                         <div class="card-img-top d-flex align-items-center justify-content-center" style="height:200px;background:linear-gradient(135deg,#1e3a5f,#0d9488);">
                                             <i class="fas fa-bullhorn" style="font-size:3rem;color:rgba(255,255,255,0.25);"></i>

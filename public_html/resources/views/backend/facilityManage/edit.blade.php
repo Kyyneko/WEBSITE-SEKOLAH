@@ -119,7 +119,7 @@
                                 </label>
                                 <div class="preview-container">
                                     <img id="preview" 
-                                         src="{{ $facility->photo_path ? asset('storage/' . str_replace('public/', '', $facility->photo_path)) : '' }}" 
+                                         src="{{ $facility->photo_path ? \App\Helpers\ImageOptimizer::getImageUrl($facility->photo_path) : '' }}" 
                                          alt="Preview" 
                                          class="img-thumbnail">
                                     <button type="button" class="btn btn-sm btn-danger remove-preview" onclick="removePreview()">

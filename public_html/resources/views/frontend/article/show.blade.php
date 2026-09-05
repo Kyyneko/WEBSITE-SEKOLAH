@@ -309,7 +309,7 @@
                 <div class="article-hero-image">
                     @php $photos = $article->photo_path ? (is_array($article->photo_path) ? $article->photo_path : json_decode($article->photo_path, true)) : []; @endphp
                     @if(count($photos) > 0)
-                        <img src="{{ asset('storage/' . str_replace('public/', '', $photos[0])) }}" alt="{{ $article->title }}">
+                        <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($photos[0]) }}" alt="{{ $article->title }}">
                     @else
                         <div class="d-flex align-items-center justify-content-center w-100 h-100" style="background: linear-gradient(135deg,#1e3a5f,#2563eb);">
                             <i class="fas fa-newspaper text-white-50" style="font-size: 5rem;"></i>
@@ -353,7 +353,7 @@
                             <div class="gallery-grid">
                                 @foreach($photos as $index => $photo)
                                     <div class="gallery-item" onclick="openLightbox({{ $index }})">
-                                        <img src="{{ asset('storage/' . str_replace('public/', '', $photo)) }}" alt="Galeri {{ $index + 1 }}">
+                                        <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($photo) }}" alt="Galeri {{ $index + 1 }}">
                                     </div>
                                 @endforeach
                             </div>
@@ -379,7 +379,7 @@
         // Array of photo URLs
         const galleryImages = [
             @foreach($photos as $photo)
-                "{{ asset('storage/' . str_replace('public/', '', $photo)) }}",
+                "{{ \App\Helpers\ImageOptimizer::getImageUrl($photo) }}",
             @endforeach
         ];
         

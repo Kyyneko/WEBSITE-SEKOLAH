@@ -127,18 +127,7 @@
                                         <div class="row">
                                             @foreach ($photos as $index => $photo)
                                                 @php
-                                                    // Handle multiple path formats
-                                                    if (str_starts_with($photo, 'public/article_photos/')) {
-                                                        $imageUrl = asset('storage/' . str_replace('public/', '', $photo));
-                                                    } elseif (str_starts_with($photo, 'public/image/')) {
-                                                        $imageUrl = asset(str_replace('public/', '', $photo));
-                                                    } elseif (str_starts_with($photo, 'article_photos/')) {
-                                                        $imageUrl = asset('storage/' . $photo);
-                                                    } elseif (str_starts_with($photo, 'image/')) {
-                                                        $imageUrl = asset($photo);
-                                                    } else {
-                                                        $imageUrl = asset('storage/' . $photo);
-                                                    }
+                                                    $imageUrl = \App\Helpers\ImageOptimizer::getImageUrl($photo);
                                                 @endphp
                                                 
                                                 <div class="col-md-4 col-sm-6 mb-3">

@@ -90,17 +90,7 @@
                                             @if($photoCount > 0)
                                                 @php
                                                     $firstPhoto = $photos[0];
-                                                    if (str_starts_with($firstPhoto, 'public/article_photos/')) {
-                                                        $imageUrl = asset('storage/' . str_replace('public/', '', $firstPhoto));
-                                                    } elseif (str_starts_with($firstPhoto, 'public/image/')) {
-                                                        $imageUrl = asset(str_replace('public/', '', $firstPhoto));
-                                                    } elseif (str_starts_with($firstPhoto, 'article_photos/')) {
-                                                        $imageUrl = asset('storage/' . $firstPhoto);
-                                                    } elseif (str_starts_with($firstPhoto, 'image/')) {
-                                                        $imageUrl = asset($firstPhoto);
-                                                    } else {
-                                                        $imageUrl = asset('storage/' . $firstPhoto);
-                                                    }
+                                                    $imageUrl = \App\Helpers\ImageOptimizer::getImageUrl($firstPhoto);
                                                 @endphp
                                                 
                                                 <div class="art-photo-wrap">
@@ -129,17 +119,7 @@
                                                                 <div class="row g-3">
                                                                     @foreach ($photos as $index => $photo)
                                                                         @php
-                                                                            if (str_starts_with($photo, 'public/article_photos/')) {
-                                                                                $photoUrl = asset('storage/' . str_replace('public/', '', $photo));
-                                                                            } elseif (str_starts_with($photo, 'public/image/')) {
-                                                                                $photoUrl = asset(str_replace('public/', '', $photo));
-                                                                            } elseif (str_starts_with($photo, 'article_photos/')) {
-                                                                                $photoUrl = asset('storage/' . $photo);
-                                                                            } elseif (str_starts_with($photo, 'image/')) {
-                                                                                $photoUrl = asset($photo);
-                                                                            } else {
-                                                                                $photoUrl = asset('storage/' . $photo);
-                                                                            }
+                                                                            $photoUrl = \App\Helpers\ImageOptimizer::getImageUrl($photo);
                                                                         @endphp
                                                                         <div class="col-md-6 col-lg-4">
                                                                             <div class="art-modal-photo">

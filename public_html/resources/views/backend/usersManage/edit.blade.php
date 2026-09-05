@@ -38,7 +38,7 @@
                                 <div class="mr-4">
                                     <div class="rounded-circle border overflow-hidden bg-light shadow-sm d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; aspect-ratio: 1/1;">
                                         @if($user->photo_path)
-                                            <img id="profile-img-preview" src="{{ asset('storage/' . str_replace('public/', '', $user->photo_path)) }}" alt="{{ $user->name }}" class="w-100 h-100 object-fit-cover">
+                                            <img id="profile-img-preview" src="{{ \App\Helpers\ImageOptimizer::getImageUrl($user->photo_path) }}" alt="{{ $user->name }}" class="w-100 h-100 object-fit-cover">
                                         @else
                                             <img id="profile-img-preview" class="w-100 h-100 object-fit-cover d-none">
                                             <i id="profile-img-placeholder" class="fas fa-user-circle text-gray-400" style="font-size: 3rem;"></i>

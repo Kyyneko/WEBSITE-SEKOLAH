@@ -216,7 +216,7 @@
                                         <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Foto Kepala Sekolah Aktif</label>
                                         <div class="w-40 h-52 border-2 border-dashed border-slate-200 rounded-2xl bg-white flex items-center justify-center overflow-hidden shadow-sm relative group">
                                             @if($settings->kepsek_photo_path)
-                                                <img id="preview-kepsek" src="{{ asset('storage/' . str_replace('public/', '', $settings->kepsek_photo_path)) }}" alt="Foto Kepala Sekolah" class="w-full h-full object-cover">
+                                                <img id="preview-kepsek" src="{{ \App\Helpers\ImageOptimizer::getImageUrl($settings->kepsek_photo_path) }}" alt="Foto Kepala Sekolah" class="w-full h-full object-cover">
                                             @else
                                                 <div id="placeholder-kepsek" class="text-center p-3">
                                                     <i class="fas fa-user-tie text-5xl text-slate-300"></i>
@@ -369,7 +369,7 @@
                                             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Beranda Hero Slide #1</span>
                                             <div class="aspect-video w-full border border-slate-100 rounded-xl bg-slate-50 flex items-center justify-center overflow-hidden mb-4 relative group shadow-inner">
                                                 @if($settings->hero_photo_1 && file_exists(public_path('storage/' . str_replace('public/', '', $settings->hero_photo_1))))
-                                                    <img id="preview-hero-1" src="{{ asset('storage/' . str_replace('public/', '', $settings->hero_photo_1)) }}" class="w-full h-full object-cover">
+                                                    <img id="preview-hero-1" src="{{ \App\Helpers\ImageOptimizer::getImageUrl($settings->hero_photo_1) }}" class="w-full h-full object-cover">
                                                     <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold">Ganti Foto</div>
                                                 @else
                                                     <img id="preview-hero-1" src="{{ asset('image/homePic/3.jpg') }}" class="w-full h-full object-cover opacity-60">
@@ -393,7 +393,7 @@
                                             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Beranda Hero Slide #2</span>
                                             <div class="aspect-video w-full border border-slate-100 rounded-xl bg-slate-50 flex items-center justify-center overflow-hidden mb-4 relative group shadow-inner">
                                                 @if($settings->hero_photo_2 && file_exists(public_path('storage/' . str_replace('public/', '', $settings->hero_photo_2))))
-                                                    <img id="preview-hero-2" src="{{ asset('storage/' . str_replace('public/', '', $settings->hero_photo_2)) }}" class="w-full h-full object-cover">
+                                                    <img id="preview-hero-2" src="{{ \App\Helpers\ImageOptimizer::getImageUrl($settings->hero_photo_2) }}" class="w-full h-full object-cover">
                                                     <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold">Ganti Foto</div>
                                                 @else
                                                     <img id="preview-hero-2" src="{{ asset('image/homePic/2.jpg') }}" class="w-full h-full object-cover opacity-60">
@@ -417,7 +417,7 @@
                                             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Beranda Hero Slide #3</span>
                                             <div class="aspect-video w-full border border-slate-100 rounded-xl bg-slate-50 flex items-center justify-center overflow-hidden mb-4 relative group shadow-inner">
                                                 @if($settings->hero_photo_3 && file_exists(public_path('storage/' . str_replace('public/', '', $settings->hero_photo_3))))
-                                                    <img id="preview-hero-3" src="{{ asset('storage/' . str_replace('public/', '', $settings->hero_photo_3)) }}" class="w-full h-full object-cover">
+                                                    <img id="preview-hero-3" src="{{ \App\Helpers\ImageOptimizer::getImageUrl($settings->hero_photo_3) }}" class="w-full h-full object-cover">
                                                     <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold">Ganti Foto</div>
                                                 @else
                                                     <img id="preview-hero-3" src="{{ asset('image/homePic/1.jpg') }}" class="w-full h-full object-cover opacity-60">
@@ -445,7 +445,7 @@
                                         <div class="md:col-span-1">
                                             <div class="aspect-video w-full border border-slate-100 rounded-xl bg-slate-50 flex items-center justify-center overflow-hidden relative group shadow-sm shadow-inner">
                                                 @if($settings->profile_banner_photo && file_exists(public_path('storage/' . str_replace('public/', '', $settings->profile_banner_photo))))
-                                                    <img id="preview-banner" src="{{ asset('storage/' . str_replace('public/', '', $settings->profile_banner_photo)) }}" class="w-full h-full object-cover">
+                                                    <img id="preview-banner" src="{{ \App\Helpers\ImageOptimizer::getImageUrl($settings->profile_banner_photo) }}" class="w-full h-full object-cover">
                                                     <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold">Ganti Banner</div>
                                                 @else
                                                     <img id="preview-banner" src="{{ asset('image/homePic/1.jpg') }}" class="w-full h-full object-cover opacity-60">

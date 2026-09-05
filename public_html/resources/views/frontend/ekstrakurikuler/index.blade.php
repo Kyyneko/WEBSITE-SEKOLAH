@@ -181,7 +181,7 @@
                     @php
                         $photos = json_decode($org->photo_path, true) ?? [];
                         $image = !empty($photos) && isset($photos[0]) 
-                            ? asset('storage/' . str_replace('public/', '', $photos[0])) 
+                            ? \App\Helpers\ImageOptimizer::getImageUrl($photos[0])
                             : 'https://placehold.co/400x300/1e3a5f/ffffff?text=' . urlencode($org->nama);
                         $type = (strtoupper($org->nama) === 'OSIS') ? 'Organisasi' : 'Ekstrakurikuler';
                     @endphp

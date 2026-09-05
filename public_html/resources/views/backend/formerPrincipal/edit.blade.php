@@ -63,7 +63,7 @@
                                         <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Foto Saat Ini</label>
                                         <div class="w-32 h-40 border rounded-lg bg-gray-50 flex items-center justify-center overflow-hidden shadow-sm" id="currentPhotoContainer">
                                             @if($formerPrincipal->photo_path)
-                                                <img src="{{ asset('storage/' . str_replace('public/', '', $formerPrincipal->photo_path)) }}" alt="Foto {{ $formerPrincipal->name }}" class="w-full h-full object-cover">
+                                                <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($formerPrincipal->photo_path) }}" alt="Foto {{ $formerPrincipal->name }}" class="w-full h-full object-cover">
                                             @else
                                                 <div class="text-center p-3">
                                                     <i class="fas fa-user-tie text-3xl text-gray-300"></i>

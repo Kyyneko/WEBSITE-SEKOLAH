@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl leading-tight">
             {{ __('Dashboard') }}
@@ -22,21 +22,7 @@
                     </div>
                     <div class="dash-welcome-avatar">
                         @php
-                            $photoPath = auth()->user()->photo_path;
-                            $photoUrl = null;
-                            if ($photoPath) {
-                                if (str_starts_with($photoPath, 'public/photos/')) {
-                                    $photoUrl = asset('storage/' . str_replace('public/', '', $photoPath));
-                                } elseif (str_starts_with($photoPath, 'public/image/')) {
-                                    $photoUrl = asset(str_replace('public/', '', $photoPath));
-                                } elseif (str_starts_with($photoPath, 'photos/')) {
-                                    $photoUrl = asset('storage/' . $photoPath);
-                                } elseif (str_starts_with($photoPath, 'image/')) {
-                                    $photoUrl = asset($photoPath);
-                                } else {
-                                    $photoUrl = asset('storage/' . $photoPath);
-                                }
-                            }
+                            $photoUrl = \App\Helpers\ImageOptimizer::getImageUrl(auth()->user()->photo_path);
                         @endphp
 
                         @if ($photoUrl)

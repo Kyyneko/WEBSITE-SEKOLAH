@@ -408,11 +408,11 @@
                     @php
                         $photoPath = $photo->photo_path;
                         if (str_starts_with($photoPath, 'public/gallery_photos/')) {
-                            $imageUrl = asset('storage/' . str_replace('public/', '', $photoPath));
+                            $imageUrl = \App\Helpers\ImageOptimizer::getImageUrl($photoPath);
                         } elseif (str_starts_with($photoPath, 'gallery_photos/')) {
                             $imageUrl = asset('storage/' . $photoPath);
                         } else {
-                            $imageUrl = asset('storage/' . str_replace('public/', '', $photoPath));
+                            $imageUrl = \App\Helpers\ImageOptimizer::getImageUrl($photoPath);
                         }
                     @endphp
                     <div class="gallery-masonry-item" 

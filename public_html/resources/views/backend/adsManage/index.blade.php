@@ -31,18 +31,7 @@
                                     <div class="ads-img-wrap">
                                         @if($ad->photo_path)
                                             @php
-                                                $photoPath = $ad->photo_path;
-                                                if (str_starts_with($photoPath, 'public/ads_photos/')) {
-                                                    $imageUrl = asset('storage/' . str_replace('public/', '', $photoPath));
-                                                } elseif (str_starts_with($photoPath, 'public/image/')) {
-                                                    $imageUrl = asset(str_replace('public/', '', $photoPath));
-                                                } elseif (str_starts_with($photoPath, 'ads_photos/')) {
-                                                    $imageUrl = asset('storage/' . $photoPath);
-                                                } elseif (str_starts_with($photoPath, 'image/')) {
-                                                    $imageUrl = asset($photoPath);
-                                                } else {
-                                                    $imageUrl = asset('storage/' . $photoPath);
-                                                }
+                                                $imageUrl = \App\Helpers\ImageOptimizer::getImageUrl($ad->photo_path);
                                             @endphp
                                             <img src="{{ $imageUrl }}" alt="{{ $ad->title }}" class="ads-img"
                                                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">

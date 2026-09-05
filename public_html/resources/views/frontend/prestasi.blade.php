@@ -245,7 +245,7 @@
                                 'student' => $achievement->student,
                                 'date' => $achievement->date,
                                 'location' => $achievement->location,
-                                'image' => ($achievement->photo_path && file_exists(public_path('storage/' . str_replace('public/', '', $achievement->photo_path)))) ? asset('storage/' . str_replace('public/', '', $achievement->photo_path)) : 'https://placehold.co/600x400/1e3a5f/ffffff?text=' . urlencode($achievement->title),
+                                'image' => $achievement->photo_path ? \App\Helpers\ImageOptimizer::getImageUrl($achievement->photo_path) : 'https://placehold.co/600x400/1e3a5f/ffffff?text=' . urlencode($achievement->title),
                                 'description' => $achievement->description,
                             ];
                         }

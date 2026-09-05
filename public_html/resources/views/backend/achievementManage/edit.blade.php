@@ -177,7 +177,7 @@
                                 </label>
                                 <div class="preview-container">
                                     <img id="preview" 
-                                         src="{{ $achievement->photo_path ? asset('storage/' . str_replace('public/', '', $achievement->photo_path)) : '' }}" 
+                                         src="{{ $achievement->photo_path ? \App\Helpers\ImageOptimizer::getImageUrl($achievement->photo_path) : '' }}" 
                                          alt="Preview" 
                                          class="img-thumbnail">
                                     <button type="button" class="btn btn-sm btn-danger remove-preview" onclick="removePreview()">

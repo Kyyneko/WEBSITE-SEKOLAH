@@ -141,4 +141,48 @@ class ImageOptimizer
             return $file->store('public/' . $subFolder);
         }
     }
+
+    /**
+     * Get the public URL for an image path.
+     * Handled stored paths ('public/...', 'photos/...', json arrays).
+     *
+     * @param string|array|null $path The database photo_path
+     * @param string|null $fallback Optional fallback URL or path
+     * @return string
+     */
+    public static function getImageUrl($path, $fallback = null)
+    {
+        // Handle JSON array from database
+        if (is_string($path) && (str_starts_with($path, '[') || str_starts_with($path, '{'))) {
+            $decoded = json_decode($path, true);
+            if (is_array($decoded) && count($decoded) > 0) {
+                $path = $decoded[0];
+            } else {
+                $path = null;
+            }
+        } elseif (is_array($path) && count($path) > 0) {
+            $path = $path[0];
+        }
+
+        if (empty($path)) {
+            return $fallback ? asset($fallback) : '';
+        }
+
+        if (filter_var($path, FILTER_VALIDATE_URL)) {
+            return $path;
+        }
+
+        // Clean up common prefix issues
+        $cleanPath = ltrim($path, '/');
+        
+        if (str_starts_with($cleanPath, 'public/')) {
+            return asset('storage/' . substr($cleanPath, 7));
+        }
+
+        if (str_starts_with($cleanPath, 'storage/')) {
+            return asset($cleanPath);
+        }
+
+        return asset('storage/' . $cleanPath);
+    }
 }

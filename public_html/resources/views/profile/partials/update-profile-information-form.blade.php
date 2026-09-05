@@ -82,18 +82,7 @@
                 <div>
                     <small class="profile-label d-block mb-1">Foto Saat Ini</small>
                     @php
-                        $photoPath = $user->photo_path;
-                        if (str_starts_with($photoPath, 'public/photos/')) {
-                            $imageUrl = asset('storage/' . str_replace('public/', '', $photoPath));
-                        } elseif (str_starts_with($photoPath, 'public/image/')) {
-                            $imageUrl = asset(str_replace('public/', '', $photoPath));
-                        } elseif (str_starts_with($photoPath, 'photos/')) {
-                            $imageUrl = asset('storage/' . $photoPath);
-                        } elseif (str_starts_with($photoPath, 'image/')) {
-                            $imageUrl = asset($photoPath);
-                        } else {
-                            $imageUrl = asset('storage/' . $photoPath);
-                        }
+                        $imageUrl = \App\Helpers\ImageOptimizer::getImageUrl($user->photo_path);
                     @endphp
                     <img src="{{ $imageUrl }}" alt="Foto Profil" class="profile-photo-preview"
                          onerror="this.src='{{ asset('image/default-avatar.png') }}';">
