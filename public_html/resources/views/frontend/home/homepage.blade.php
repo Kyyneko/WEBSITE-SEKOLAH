@@ -665,7 +665,7 @@
         <div class="container">
             <div class="row g-4 align-items-stretch">
                 {{-- Sambutan Kepala Sekolah --}}
-                <div class="col-lg-5" data-aos="fade-right">
+                <div class="col-lg-5" data-aos="fade-up">
                     <div class="principal-card">
                         <div class="principal-content">
                             <div class="d-flex align-items-center mb-3">
@@ -683,7 +683,7 @@
                 </div>
 
                 {{-- Tentang & Maps --}}
-                <div class="col-lg-7" data-aos="fade-left">
+                <div class="col-lg-7" data-aos="fade-up">
                     <div class="bg-white p-4 p-md-4 border rounded-4 h-100 shadow-sm d-flex flex-column">
                         <h4 class="fw-bold mb-2" style="color: var(--color-primary);">{{ $settings->about_title }}</h4>
                         <p style="font-size: 0.95rem; line-height: 1.7; color: var(--color-text-light); text-align: justify;" class="mb-4">

@@ -8,14 +8,14 @@
                         alt="Logo UPT SPF SMPN 14 BULUKUMBA"
                         style="width: 46px; height: 46px; object-fit: contain;">
                 </a>
-                <p class="navbar-brand ml-auto text-wrap navbar-title" style="padding-top: 15px">
+                <p class="navbar-brand ml-auto text-wrap navbar-title">
                     UPT SPF SMPN 14 BULUKUMBA
                 </p>
             </div>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarNav" aria-controls="navbarNav"
-                    aria-expanded="false" aria-label="Toggle navigation">
+                    aria-expanded="false" aria-label="Menu navigasi">
                 <span class="navbar-toggler-icon"></span>
             </button>
 

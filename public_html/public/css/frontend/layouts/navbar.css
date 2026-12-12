@@ -238,9 +238,20 @@ body {
         min-height: 60px;
     }
 
+    .navbar-header {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .navbar-toggler {
+        flex-shrink: 0;
+    }
+
     .navbar-title {
         font-size: 0.85rem;
         letter-spacing: 0.3px;
+        padding: 0;
+        margin-right: 0.5rem;
     }
 
     .navbar-brand img {

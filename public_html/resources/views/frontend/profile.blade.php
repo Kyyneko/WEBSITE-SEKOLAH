@@ -404,14 +404,14 @@
                 <p class="section-title-desc">Pimpinan UPT SPF SMPN 14 BULUKUMBA</p>
 
                 <div class="row align-items-center justify-content-center">
-                    <div class="col-md-4 text-center mb-4 mb-md-0" data-aos="fade-right">
+                    <div class="col-md-4 text-center mb-4 mb-md-0" data-aos="fade-up">
                         <img src="{{ $settings->kepsek_photo_path ? \App\Helpers\ImageOptimizer::getImageUrl($settings->kepsek_photo_path) : 'https://placehold.co/300x400/1e3a5f/ffffff?text=' . urlencode($settings->kepsek_name) }}"
                             alt="Foto Kepala Sekolah" class="img-fluid rounded-3 kepsek-photo">
                         <h2 class="kepsek-name">{{ $settings->kepsek_name }}</h2>
                         <p class="kepsek-role">Kepala {{ $settings->school_name }}</p>
                     </div>
 
-                    <div class="col-md-8" data-aos="fade-left" data-aos-delay="100">
+                    <div class="col-md-8" data-aos="fade-up" data-aos-delay="100">
                         <p class="kepsek-quote text-justify">
                             <em>
                                 "{{ $settings->kepsek_welcome_text }}"
@@ -589,12 +589,12 @@
         <section class="section-wrapper info-section-blue">
             <div class="container">
                 <div class="row justify-content-center align-items-center">
-                    <div class="col-lg-4 text-center mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="col-lg-4 text-center mb-4 mb-lg-0" data-aos="fade-up">
                         <img src="{{ asset('image/LogoKemendikbud.png') }}" alt="Logo Kemendikbud"
                             class="img-fluid" style="max-width: 220px;">
                     </div>
 
-                    <div class="col-lg-8" data-aos="fade-left" data-aos-delay="100">
+                    <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
                         <h3 class="section-title-small">Kementerian Pendidikan dan Kebudayaan</h3>
                         <p class="text-justify mb-3">
                             UPT SPF SMPN 14 BULUKUMBA berada di bawah naungan Kementerian Pendidikan, Kebudayaan, 
@@ -613,7 +613,7 @@
         <section class="section-wrapper">
             <div class="container">
                 <div class="row justify-content-center align-items-center">
-                    <div class="col-lg-8 mb-4 mb-lg-0 order-lg-1 order-2" data-aos="fade-right">
+                    <div class="col-lg-8 mb-4 mb-lg-0 order-lg-1 order-2" data-aos="fade-up">
                         <h3 class="section-title-small">Kurikulum Merdeka</h3>
                         <p class="text-justify mb-0" style="color: var(--color-text-light); line-height: 1.8;">
                             UPT SPF SMPN 14 BULUKUMBA telah menerapkan Kurikulum Merdeka yang memberikan keleluasaan 
@@ -623,7 +623,7 @@
                         </p>
                     </div>
 
-                    <div class="col-lg-4 text-center order-lg-2 order-1" data-aos="fade-left" data-aos-delay="100">
+                    <div class="col-lg-4 text-center order-lg-2 order-1" data-aos="fade-up" data-aos-delay="100">
                         <img src="{{ asset('image/LogoKurMer.png') }}" alt="Logo Kurikulum Merdeka"
                             class="img-fluid" style="max-width: 220px;">
                     </div>

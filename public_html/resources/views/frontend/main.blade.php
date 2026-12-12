@@ -24,7 +24,7 @@
           integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
 
     {{-- Navbar & Global Layout CSS --}}
-    <link rel="stylesheet" href="{{ asset('css/frontend/layouts/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/frontend/layouts/navbar.css') }}?v=2">
 
     {{-- Global Styles --}}
     <style>
