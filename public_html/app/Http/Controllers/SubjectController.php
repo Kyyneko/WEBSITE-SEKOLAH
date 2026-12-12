@@ -9,7 +9,7 @@ class SubjectController extends Controller
 {
     public function index()
     {
-        $subjects = Subject::simplePaginate(6); // Menggunakan simplePaginate dengan 6 item per halaman
+        $subjects = Subject::orderBy('id')->simplePaginate(6);
         return view('backend.mapelManage.index', compact('subjects'));
     }
 

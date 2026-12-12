@@ -10,7 +10,7 @@
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <h5 class="mgmt-title mb-0"><i class="fas fa-book me-2"></i>Daftar Mata Pelajaran</h5>
                         <a href="{{ route('subjects.create') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus me-1"></i> Tambah Mapel
+                            <i class="fas fa-plus me-1" aria-hidden="true"></i> Tambah Mata Pelajaran
                         </a>
                     </div>
                     <div class="d-flex gap-3">
@@ -18,7 +18,7 @@
                             <div class="mgmt-stat-icon" style="background:rgba(245,158,11,0.08);color:#d97706;"><i class="fas fa-book"></i></div>
                             <div>
                                 <div class="mgmt-stat-val">{{ $subjects->count() }}</div>
-                                <div class="mgmt-stat-lbl">Total Mapel</div>
+                                <div class="mgmt-stat-lbl">Di halaman ini</div>
                             </div>
                         </div>
                     </div>
@@ -30,7 +30,7 @@
                     <div class="table-responsive">
                         <table class="table table-hover mb-0">
                             <thead><tr>
-                                <th class="text-center" width="5%">#</th>
+                                <th class="text-center" width="5%">No.</th>
                                 <th width="30%">Nama Mata Pelajaran</th>
                                 <th>Deskripsi</th>
                                 <th class="text-center" width="12%">Aksi</th>
@@ -39,7 +39,7 @@
                                 @forelse ($subjects as $subject)
                                     <tr>
                                         <td class="text-center align-middle">
-                                            <x-admin-pagination :items="$subjects" />
+                                            {{ $subjects->firstItem() + $loop->index }}
                                         </td>
                                         <td class="align-middle">
                                             <div class="d-flex align-items-center gap-2">
@@ -66,12 +66,7 @@
                             </tbody>
                         </table>
                     </div>
-                    @if(method_exists($subjects, 'links') && $subjects instanceof \Illuminate\Pagination\LengthAwarePaginator)
-                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3" style="border-top:1px solid var(--dash-border);">
-                            <small style="color:var(--dash-text-light);">Menampilkan <strong>{{ $subjects->firstItem() ?? 0 }}</strong> – <strong>{{ $subjects->lastItem() ?? 0 }}</strong> dari <strong>{{ $subjects->total() }}</strong></small>
-                            <div>{{ $subjects->links() }}</div>
-                        </div>
-                    @endif
+                    <x-admin-pagination :items="$subjects" />
                 </div>
             </div>
         </div>
