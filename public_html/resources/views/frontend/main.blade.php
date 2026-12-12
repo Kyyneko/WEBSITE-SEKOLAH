@@ -168,6 +168,7 @@
 
     {{-- Page-specific CSS --}}
     @yield('style')
+    @stack('styles')
 
     <title>UPT SPF SMPN 14 BULUKUMBA</title>
 </head>

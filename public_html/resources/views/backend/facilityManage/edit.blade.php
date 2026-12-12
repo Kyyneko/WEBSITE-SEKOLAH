@@ -105,28 +105,13 @@
                                        class="d-none @error('photo') is-invalid @enderror" 
                                        id="photo" 
                                        name="photo" 
-                                       accept="image/*,.heic,.heif"
-                                       onchange="previewImage(event)">
+                                       accept="image/*,.heic,.heif">
                             </label>
                             @error('photo')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
                             
-                            <!-- Image Preview -->
-                            <div id="imagePreview" class="mt-3" style="{{ $facility->photo_path ? 'display: block;' : 'display: none;' }}">
-                                <label class="font-weight-bold text-dark mb-2">
-                                    <i class="fas fa-eye mr-1"></i>Preview:
-                                </label>
-                                <div class="preview-container">
-                                    <img id="preview" 
-                                         src="{{ $facility->photo_path ? \App\Helpers\ImageOptimizer::getImageUrl($facility->photo_path) : '' }}" 
-                                         alt="Preview" 
-                                         class="img-thumbnail">
-                                    <button type="button" class="btn btn-sm btn-danger remove-preview" onclick="removePreview()">
-                                        <i class="fas fa-times"></i>
-                                    </button>
-                                </div>
-                            </div>
+                            @include('backend.facilityManage.photo-preview', ['path' => $facility->photo_path, 'showPlaceholder' => true])
                         </div>
 
                         <!-- Description Field -->
@@ -161,39 +146,6 @@
         </div>
     </div>
 
-    <script>
-        // Image Preview Function
-        function previewImage(event) {
-            const file = event.target.files[0];
-            const preview = document.getElementById('preview');
-            const previewContainer = document.getElementById('imagePreview');
-            const fileLabel = document.getElementById('fileLabel');
-            
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.src = e.target.result;
-                    previewContainer.style.display = 'block';
-                    if (fileLabel) {
-                        fileLabel.innerHTML = '<i class="fas fa-image mr-2"></i>' + file.name;
-                    }
-                }
-                reader.readAsDataURL(file);
-            }
-        }
-
-        // Remove Preview Function
-        function removePreview() {
-            document.getElementById('photo').value = '';
-            document.getElementById('imagePreview').style.display = 'none';
-            document.getElementById('preview').src = '';
-            const fileLabel = document.getElementById('fileLabel');
-            if (fileLabel) {
-                fileLabel.innerHTML = 'Klik untuk memilih gambar atau seret ke sini';
-            }
-        }
-    </script>
-
     <style>
         .form-label {
             color: #333;
@@ -223,32 +175,5 @@
             border-top: 2px solid #e5e7eb !important;
         }
 
-        /* Image Preview Styling */
-        .preview-container {
-            position: relative;
-            display: inline-block;
-            max-width: 100%;
-        }
-
-        .preview-container img {
-            max-width: 100%;
-            max-height: 300px;
-            border-radius: 0.5rem;
-            object-fit: contain;
-        }
-
-        .remove-preview {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            border-radius: 50%;
-            width: 35px;
-            height: 35px;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
     </style>
 </x-app-layout>

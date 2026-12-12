@@ -74,15 +74,7 @@
                                     <tr>
                                         <td class="text-center align-middle">{{ $loop->iteration }}</td>
                                         <td class="align-middle">
-                                            <div class="w-16 h-12 rounded-md border bg-slate-50 d-flex align-items-center justify-content-center overflow-hidden shadow-sm">
-                                                @if($facility->photo_path)
-                                                    <img src="{{ \App\Helpers\ImageOptimizer::getImageUrl($facility->photo_path) }}" alt="Foto {{ $facility->name }}" class="w-full h-full object-cover">
-                                                @else
-                                                    <div class="w-full h-full d-flex align-items-center justify-content-center bg-slate-100 text-slate-300">
-                                                        <i class="fas fa-building text-lg"></i>
-                                                    </div>
-                                                @endif
-                                            </div>
+                                            <x-facility-photo :path="$facility->photo_path" :alt="'Foto '.$facility->name" variant="thumbnail" />
                                         </td>
                                         <td class="align-middle">
                                             <div class="d-flex flex-column">

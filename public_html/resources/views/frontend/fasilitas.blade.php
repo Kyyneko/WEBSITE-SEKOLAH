@@ -217,7 +217,7 @@
                             $displayFacilities[] = [
                                 'name' => $facility->name,
                                 'category' => $facility->category,
-                                'image' => $facility->photo_path ? \App\Helpers\ImageOptimizer::getImageUrl($facility->photo_path) : 'https://placehold.co/600x400/1e3a5f/ffffff?text=' . urlencode($facility->name),
+                                'image' => $facility->photo_path,
                                 'description' => $facility->description,
                                 'features' => $facility->features ?? [],
                             ];
@@ -227,42 +227,42 @@
                             [
                                 'name' => 'Ruang Kelas',
                                 'category' => 'Akademik',
-                                'image' => 'https://placehold.co/600x400/1e3a5f/ffffff?text=Ruang+Kelas',
+                                'image' => null,
                                 'description' => 'Ruang kelas yang nyaman dan dilengkapi dengan meja, kursi, papan tulis, serta ventilasi yang baik untuk menunjang proses belajar mengajar.',
                                 'features' => ['Ventilasi Baik', 'Pencahayaan Cukup', 'Kapasitas 32 Siswa']
                             ],
                             [
                                 'name' => 'Perpustakaan',
                                 'category' => 'Akademik',
-                                'image' => 'https://placehold.co/600x400/0d9488/ffffff?text=Perpustakaan',
+                                'image' => null,
                                 'description' => 'Perpustakaan sekolah menyediakan berbagai koleksi buku pelajaran, buku bacaan umum, dan referensi untuk menunjang literasi siswa.',
                                 'features' => ['Koleksi Lengkap', 'Ruang Baca Nyaman']
                             ],
                             [
                                 'name' => 'Laboratorium IPA',
                                 'category' => 'Akademik',
-                                'image' => 'https://placehold.co/600x400/2563eb/ffffff?text=Lab+IPA',
+                                'image' => null,
                                 'description' => 'Laboratorium IPA dilengkapi peralatan praktikum untuk mata pelajaran Fisika, Kimia, dan Biologi sesuai kurikulum.',
                                 'features' => ['Alat Praktikum', 'Ruang Steril', 'Meja Lab', 'Ventilasi Khusus']
                             ],
                             [
                                 'name' => 'Laboratorium Komputer',
                                 'category' => 'Teknologi',
-                                'image' => 'https://placehold.co/600x400/f59e0b/ffffff?text=Lab+Komputer',
+                                'image' => null,
                                 'description' => 'Ruang komputer dilengkapi unit PC dan jaringan internet untuk kegiatan pembelajaran TIK dan ujian berbasis komputer.',
                                 'features' => ['Unit Komputer', 'Koneksi Internet']
                             ],
                             [
                                 'name' => 'Lapangan Olahraga',
                                 'category' => 'Olahraga',
-                                'image' => 'https://placehold.co/600x400/1e3a5f/ffffff?text=Lapangan',
+                                'image' => null,
                                 'description' => 'Lapangan olahraga untuk kegiatan pendidikan jasmani, upacara bendera, dan berbagai kegiatan luar ruangan.',
                                 'features' => ['Lapangan Serbaguna', 'Area Upacara', 'Lintasan']
                             ],
                             [
                                 'name' => 'Musholla',
                                 'category' => 'Ibadah',
-                                'image' => 'https://placehold.co/600x400/0d9488/ffffff?text=Musholla',
+                                'image' => null,
                                 'description' => 'Tempat ibadah yang bersih dan nyaman untuk kegiatan sholat berjamaah dan kegiatan keagamaan lainnya.',
                                 'features' => ['Bersih & Nyaman', 'Perlengkapan Sholat']
                             ]
@@ -295,7 +295,7 @@
                 @foreach ($displayFacilities as $index => $facility)
                     <div class="facility-card" data-aos="fade-up" data-aos-delay="{{ min($index * 80, 400) }}">
                         <div class="facility-card-image">
-                            <img src="{{ $facility['image'] }}" alt="{{ $facility['name'] }}">
+                            <x-facility-photo :path="$facility['image']" :alt="'Foto '.$facility['name']" />
                             <span class="facility-badge">{{ $facility['category'] }}</span>
                         </div>
                         <div class="facility-card-body">
