@@ -20,8 +20,8 @@
         @csrf
 
         <div class="auth-field">
-            <label for="email">Email</label>
-            <input class="auth-input" id="email" name="email" type="email" value="{{ old('email') }}"
+            <label for="email">Email atau nama pengguna</label>
+            <input class="auth-input" id="email" name="email" type="text" value="{{ old('email') }}"
                    autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="255" required
                    @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
             @error('email')

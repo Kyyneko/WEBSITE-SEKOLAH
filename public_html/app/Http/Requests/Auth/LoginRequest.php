@@ -27,7 +27,8 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email', 'max:255'],
+            // The email column also stores legacy login names such as superuser.
+            'email' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
         ];
     }
@@ -35,9 +36,8 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Masukkan email akun sekolah.',
-            'email.email' => 'Masukkan alamat email yang valid.',
-            'email.max' => 'Alamat email maksimal 255 karakter.',
+            'email.required' => 'Masukkan email atau nama pengguna.',
+            'email.max' => 'Email atau nama pengguna maksimal 255 karakter.',
             'password.required' => 'Masukkan kata sandi Anda.',
         ];
     }
@@ -55,7 +55,7 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'email' => 'Email atau kata sandi salah.',
+                'email' => 'Email, nama pengguna, atau kata sandi salah.',
             ]);
         }
 

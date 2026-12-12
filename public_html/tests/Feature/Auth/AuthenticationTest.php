@@ -44,14 +44,17 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_login_requires_an_email_address(): void
+    public function test_legacy_superuser_can_sign_in_with_a_username(): void
     {
-        $this->from('/login')->post('/login', [
-            'email' => 'username',
-            'password' => 'password',
-        ])->assertRedirect('/login')->assertSessionHasErrors('email');
+        $admin = User::factory()->create(['email' => 'superuser', 'role' => 'admin']);
 
-        $this->assertGuest();
+        $response = $this->post('/login', [
+            'email' => 'superuser',
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect(RouteServiceProvider::HOME);
+        $this->assertAuthenticatedAs($admin);
     }
 
     public function test_teachers_can_sign_in_without_gaining_admin_access(): void
@@ -77,7 +80,7 @@ class AuthenticationTest extends TestCase
             $this->post('/login', [
                 'email' => $user->email,
                 'password' => 'wrong-password',
-            ])->assertSessionHasErrors(['email' => 'Email atau kata sandi salah.']);
+            ])->assertSessionHasErrors(['email' => 'Email, nama pengguna, atau kata sandi salah.']);
         }
 
         $this->post('/login', [
