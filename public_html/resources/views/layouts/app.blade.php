@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -166,9 +166,7 @@
 
         .table thead th {
             font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.72rem;
-            letter-spacing: 0.06em;
+            font-size: 0.82rem;
             color: var(--dash-text-light);
             background: #f8fafc !important;
             border-bottom: 2px solid var(--dash-border);
@@ -193,7 +191,45 @@
 
         .table-responsive {
             border-radius: var(--dash-radius-sm);
-            overflow: hidden;
+            overflow-x: auto;
+        }
+
+        .admin-search-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .admin-search-controls > .form-control { flex: 1 1 12rem; width: auto; min-width: 0; }
+
+        .admin-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: .65rem;
+            margin-top: 1rem;
+            padding-top: .75rem;
+            border-top: 1px solid var(--dash-border);
+            color: var(--dash-text-light);
+        }
+
+        .dash-table-hint {
+            font-size: .85rem;
+            color: var(--dash-text-light);
+            margin: 0 0 .65rem;
+        }
+
+        .table .btn {
+            min-height: 2.5rem;
+            white-space: nowrap;
+        }
+
+        .table .btn-warning {
+            color: #174976 !important;
+            background: #edf4fc !important;
+            border: 1px solid #b6cde8 !important;
         }
 
         /* ============================
@@ -273,9 +309,9 @@
         ============================ */
         .form-control, .form-select, .form-control-lg, .form-select-lg {
             border-radius: var(--dash-radius-sm) !important;
-            border: 1.5px solid var(--dash-border) !important;
+            border: 1px solid #91a3b8 !important;
             padding: 0.6rem 0.85rem !important;
-            font-size: 0.9rem !important;
+            font-size: 1rem !important;
             transition: all 0.2s ease;
             height: auto !important;
             color: var(--dash-text) !important;
@@ -296,11 +332,9 @@
         }
 
         .form-label {
-            font-size: 0.825rem !important;
-            font-weight: 600 !important;
-            color: var(--dash-text-light) !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.04em !important;
+            font-size: 0.9rem !important;
+            font-weight: 650 !important;
+            color: var(--dash-text) !important;
             margin-bottom: 0.4rem !important;
             display: inline-block;
         }
@@ -654,11 +688,8 @@
             display: flex;
             flex-direction: column;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow-y: auto;
-            overflow-x: hidden;
+            overflow: hidden;
         }
-
-        .dash-sidebar::-webkit-scrollbar { width: 0; }
 
         .dash-sidebar-header {
             padding: 1.25rem 1.25rem 1rem;
@@ -688,23 +719,25 @@
 
         .dash-sidebar-brand-sub {
             font-size: 0.65rem;
-            opacity: 0.5;
+            color: #d0ddef;
             font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
+            margin-top: .25rem;
         }
 
         .dash-sidebar-nav {
             padding: 0.75rem 0.75rem;
             flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: #7894b7 transparent;
         }
 
         .dash-sidebar-label {
-            font-size: 0.6rem;
+            font-size: .75rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: rgba(255,255,255,0.3);
+            color: #bfd1e7;
             padding: 0.85rem 0.75rem 0.4rem;
             margin-top: 0.25rem;
         }
@@ -715,9 +748,10 @@
             gap: 0.7rem;
             padding: 0.6rem 0.75rem;
             border-radius: 8px;
-            color: rgba(255,255,255,0.6);
+            color: #edf4ff;
             text-decoration: none;
-            font-size: 0.82rem;
+            min-height: 2.75rem;
+            font-size: 0.875rem;
             font-weight: 500;
             transition: all 0.2s ease;
             margin-bottom: 2px;
@@ -744,36 +778,6 @@
             padding: 1rem 1.25rem;
             border-top: 1px solid rgba(255,255,255,0.08);
             flex-shrink: 0;
-        }
-
-        .dash-sidebar-user {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-        }
-
-        .dash-sidebar-user-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .dash-sidebar-user-name {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: rgba(255,255,255,0.9);
-        }
-
-        .dash-sidebar-user-role {
-            font-size: 0.65rem;
-            color: rgba(255,255,255,0.4);
         }
 
         .dash-sidebar-logout {
@@ -804,6 +808,7 @@
         .dash-main {
             flex: 1;
             margin-left: 260px;
+            min-width: 0;
             min-height: 100vh;
             background: var(--dash-bg);
             display: flex;
@@ -817,7 +822,8 @@
             background: #fff;
             border-bottom: 1px solid var(--dash-border);
             padding: 0 1.5rem;
-            height: 60px;
+            min-height: 64px;
+            gap: .6rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -827,12 +833,14 @@
         }
 
         .dash-topbar-title {
+            min-width: 0;
+            overflow-wrap: anywhere;
             font-size: 0.95rem;
             font-weight: 700;
             color: var(--dash-text);
         }
 
-        .dash-topbar-title h2 {
+        .dash-topbar-title :is(h1, h2, h3) {
             font-size: 0.95rem;
             font-weight: 700;
             margin: 0;
@@ -860,7 +868,43 @@
         .dash-topbar-user {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: .5rem;
+            color: var(--dash-text);
+            text-decoration: none;
+        }
+
+        .dash-topbar-user:hover .dash-topbar-name { text-decoration: underline; }
+        .dash-topbar-leading { min-width: 0; }
+        .dash-topbar-tools { flex-shrink: 0; }
+        .dash-topbar-name { max-width: 12rem; overflow-wrap: anywhere; }
+        .dash-sidebar-close, .dash-sidebar-toggle {
+            min-width: 2.75rem;
+            min-height: 2.75rem;
+        }
+        .dash-sidebar-close {
+            margin-left: auto;
+            border-radius: .5rem;
+            border: 1px solid #9db5d3;
+            background: transparent;
+            color: #fff;
+        }
+
+        .dash-content :focus-visible, .dash-topbar :focus-visible {
+            outline: 2px solid #1c58aa !important;
+            outline-offset: 3px;
+        }
+        .dash-sidebar :focus-visible { outline: 2px solid #d7e8ff; outline-offset: -2px; }
+        .dash-flash { padding: 1rem 1rem 0; }
+        .dash-flash .alert:last-child { margin-bottom: 0; }
+        .dash-flash ul { margin: .4rem 0 0; }
+
+        @media (max-width: 575.98px) {
+            .dash-topbar { padding: .35rem .6rem; }
+            .dash-topbar-leading, .dash-topbar-tools { gap: .4rem !important; }
+            .dash-topbar-link { min-width: 2.5rem; min-height: 2.5rem; justify-content: center; padding: 0; }
+            .dash-content .p-4 { padding: 1rem !important; }
+            .dash-content :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="file"]) { font-size: 1rem !important; }
+            .dash-content .d-flex:has(> .mgmt-stat) { flex-wrap: wrap; gap: .5rem !important; }
         }
 
         .dash-topbar-avatar {
@@ -893,7 +937,9 @@
             border: 1px solid var(--dash-border);
             border-radius: 6px;
             padding: 0.4rem 0.6rem;
-            font-size: 1rem;
+            font-size: .85rem;
+            font-weight: 650;
+            flex-shrink: 0;
             color: var(--dash-text-light);
             cursor: pointer;
             transition: all 0.2s ease;
@@ -927,16 +973,27 @@
         ============================ */
         @media (max-width: 991.98px) {
             .dash-sidebar {
+                width: min(300px, 90vw);
+                visibility: hidden;
                 transform: translateX(-100%);
+                overscroll-behavior: contain;
             }
 
             .dash-sidebar.open {
+                visibility: visible;
                 transform: translateX(0);
             }
+
+            body.dash-menu-open { overflow: hidden; }
 
             .dash-main {
                 margin-left: 0;
             }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .dash-sidebar { transition: none; }
         }
 
         @media print {
@@ -955,43 +1012,66 @@
         @include('layouts.navigation')
 
         {{-- Main Content Area --}}
-        <div class="dash-main">
+        <div class="dash-main" id="dashMain">
+            <a class="visually-hidden-focusable" href="#dashboard-content">Langsung ke isi halaman</a>
             {{-- Top Bar --}}
             <header class="dash-topbar">
-                <div class="d-flex align-items-center gap-3">
-                    <button class="dash-sidebar-toggle d-lg-none" onclick="toggleSidebar()">
-                        <i class="fas fa-bars"></i>
+                <div class="dash-topbar-leading d-flex align-items-center gap-3">
+                    <button class="dash-sidebar-toggle d-lg-none" type="button" id="dashMenuToggle"
+                            aria-controls="dashSidebar" aria-expanded="false" aria-label="Buka menu pengelolaan">
+                        <i class="fas fa-bars me-1" aria-hidden="true"></i> Menu
                     </button>
                     @if (isset($header))
                         <div class="dash-topbar-title">{{ $header }}</div>
                     @endif
                 </div>
-                <div class="d-flex align-items-center gap-3">
-                    <a href="{{ url('/') }}" class="dash-topbar-link" target="_blank" title="Lihat Website">
-                        <i class="fas fa-external-link-alt"></i>
-                        <span class="d-none d-md-inline">Lihat Website</span>
+                <div class="dash-topbar-tools d-flex align-items-center gap-3">
+                    <a href="{{ url('/') }}" class="dash-topbar-link" target="_blank" rel="noopener" aria-label="Lihat situs sekolah (tab baru)">
+                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span class="d-none d-md-inline">Lihat situs</span>
                     </a>
-                    <div class="dash-topbar-user">
-                        <div class="dash-topbar-avatar">
-                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                        </div>
-                        <div class="d-none d-sm-block">
-                            <div class="dash-topbar-name">{{ Auth::user()->name }}</div>
-                            <div class="dash-topbar-role">{{ Auth::user()->role === 'admin' ? 'Admin' : 'Guru' }}</div>
-                        </div>
-                    </div>
+                    <a href="{{ route('profile.edit') }}" class="dash-topbar-user" aria-label="Buka Profil Saya">
+                        <span class="dash-topbar-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                        <span class="d-none d-sm-block">
+                            <span class="dash-topbar-name d-block">{{ auth()->user()->name }}</span>
+                            <span class="dash-topbar-role d-block">{{ match (auth()->user()->role) {
+                                'admin' => 'Administrator', 'teacher' => 'Guru', 'staff' => 'Staf', default => 'Pengguna',
+                            } }}</span>
+                        </span>
+                    </a>
                 </div>
             </header>
 
             {{-- Page Content --}}
-            <main class="dash-content">
+            <main class="dash-content" id="dashboard-content" tabindex="-1">
+                @if (session()->hasAny(['success', 'error', 'warning', 'info']) || $errors->getBag('default')->any())
+                    <div class="dash-flash container-xl">
+                        @foreach (['success' => 'success', 'error' => 'danger', 'warning' => 'warning', 'info' => 'info'] as $key => $style)
+                            @if (session($key))
+                                <div class="alert alert-{{ $style }}" role="{{ in_array($key, ['error', 'warning'], true) ? 'alert' : 'status' }}">
+                                    {{ session($key) }}
+                                </div>
+                            @endif
+                        @endforeach
+                        @if ($errors->getBag('default')->any())
+                            <div class="alert alert-danger" role="alert" tabindex="-1" id="dashboard-validation">
+                                <strong>Periksa kembali isian berikut.</strong>
+                                <ul>
+                                    @foreach (array_unique($errors->getBag('default')->all()) as $message)
+                                        <li>{{ $message }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                    </div>
+                @endif
                 {{ $slot }}
             </main>
         </div>
     </div>
 
     {{-- Sidebar Overlay (Mobile) --}}
-    <div class="dash-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="dash-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
     {{-- jQuery --}}
     <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js"
@@ -1009,13 +1089,14 @@
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
             integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
     <script>
-        // Initialize AOS with custom settings
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true,
-            offset: 100
-        });
+        if (window.AOS) {
+            AOS.init({
+                duration: 600,
+                once: true,
+                offset: 64,
+                disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            });
+        }
     </script>
 
     {{-- SweetAlert2 JS --}}
@@ -1024,18 +1105,22 @@
 
     {{-- Global JavaScript Utilities --}}
     <script>
-        // CSRF Token Setup for AJAX
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
+        if (window.jQuery) {
+            jQuery.ajaxSetup({
+                headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
+            });
+        }
 
         // Confirm Delete Function
         function confirmDelete(formId) {
+            if (typeof Swal === 'undefined') {
+                return window.confirm('Hapus data ini? Data yang dihapus tidak dapat dikembalikan.');
+            }
+
             Swal.fire({
-                title: 'Apakah Anda yakin?',
-                text: "Data yang dihapus tidak dapat dikembalikan!",
+                title: 'Hapus data ini?',
+                text: 'Data yang dihapus tidak dapat dikembalikan.',
+                focusCancel: true,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#dc3545',
@@ -1050,114 +1135,88 @@
             return false;
         }
 
-        // Toast Notification Function
-        function showToast(type, message) {
-            const Toast = Swal.mixin({
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true,
-                didOpen: (toast) => {
-                    toast.addEventListener('mouseenter', Swal.stopTimer);
-                    toast.addEventListener('mouseleave', Swal.resumeTimer);
-                }
-            });
-
-            Toast.fire({
-                icon: type,
-                title: message
-            });
-        }
-
         // Disable Trix File Attachments (Optional)
         document.addEventListener("trix-file-accept", function(e) {
             e.preventDefault();
         });
 
-        // Auto-hide alerts after 5 seconds
-        setTimeout(function() {
-            $('.alert:not(.alert-permanent)').fadeOut('slow');
-        }, 5000);
-    </script>
+        const menuToggle = document.getElementById('dashMenuToggle');
+        const sidebar = document.getElementById('dashSidebar');
+        const menuClose = sidebar.querySelector('.dash-sidebar-close');
+        const overlay = document.getElementById('sidebarOverlay');
+        const mainPanel = document.getElementById('dashMain');
+        const compactMenu = window.matchMedia('(max-width: 991.98px)');
 
-    {{-- Success Alert --}}
-    @if (session('success'))
-        <script>
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil!',
-                text: {!! json_encode(session('success')) !!},
-                showConfirmButton: false,
-                timer: 2000,
-                timerProgressBar: true
-            });
-        </script>
-    @endif
-
-    {{-- Error Alert --}}
-    @if (session('error'))
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: {!! json_encode(session('error')) !!},
-                showConfirmButton: true,
-                confirmButtonColor: '#dc3545'
-            });
-        </script>
-    @endif
-
-    {{-- Warning Alert --}}
-    @if (session('warning'))
-        <script>
-            Swal.fire({
-                icon: 'warning',
-                title: 'Perhatian!',
-                text: {!! json_encode(session('warning')) !!},
-                showConfirmButton: true,
-                confirmButtonColor: '#ffc107'
-            });
-        </script>
-    @endif
-
-    {{-- Info Alert --}}
-    @if (session('info'))
-        <script>
-            Swal.fire({
-                icon: 'info',
-                title: 'Informasi',
-                text: {!! json_encode(session('info')) !!},
-                showConfirmButton: false,
-                timer: 2000,
-                timerProgressBar: true
-            });
-        </script>
-    @endif
-
-    {{-- Sidebar Toggle & Instant Touch Navigation Fix --}}
-    <script>
-        function toggleSidebar() {
-            document.querySelector('.dash-sidebar').classList.toggle('open');
-            document.getElementById('sidebarOverlay').classList.toggle('active');
+        function setDashboardMenu(open) {
+            sidebar.classList.toggle('open', open);
+            overlay.classList.toggle('active', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            document.body.classList.toggle('dash-menu-open', open);
+            mainPanel.inert = open;
+            if (open) {
+                sidebar.setAttribute('role', 'dialog');
+                sidebar.setAttribute('aria-modal', 'true');
+                menuClose.focus();
+            } else {
+                sidebar.removeAttribute('role');
+                sidebar.removeAttribute('aria-modal');
+                if (compactMenu.matches) menuToggle.focus();
+            }
         }
 
-        // Force instant navigation on sidebar items to bypass touchscreen/hover double-tap delays
-        document.addEventListener('DOMContentLoaded', function() {
-            const navItems = document.querySelectorAll('.dash-nav-item');
-            navItems.forEach(function(item) {
-                // Ensure it does not apply to active item to allow refresh, but instantly navigates on other items
-                if (!item.classList.contains('active')) {
-                    item.addEventListener('click', function(e) {
-                        const href = this.getAttribute('href');
-                        if (href && href !== '#' && !e.metaKey && !e.ctrlKey) {
-                            e.preventDefault();
-                            window.location.href = href;
-                        }
-                    });
-                }
-            });
+        menuToggle.addEventListener('click', () => setDashboardMenu(true));
+        menuClose.addEventListener('click', () => setDashboardMenu(false));
+        overlay.addEventListener('click', () => setDashboardMenu(false));
+        compactMenu.addEventListener('change', () => {
+            if (sidebar.classList.contains('open')) setDashboardMenu(false);
         });
+        sidebar.addEventListener('keydown', (event) => {
+            if (!sidebar.classList.contains('open')) return;
+            if (event.key === 'Escape') setDashboardMenu(false);
+            if (event.key !== 'Tab') return;
+
+            const items = [...sidebar.querySelectorAll('a[href], button:not([disabled])')];
+            const first = items[0];
+            const last = items.at(-1);
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+
+        document.querySelectorAll('.dash-content .table-responsive').forEach((region, index) => {
+            const table = region.querySelector('table');
+            if (!table) return;
+
+            const hint = document.createElement('p');
+            hint.id = 'table-scroll-' + index;
+            hint.className = 'dash-table-hint';
+            hint.textContent = 'Geser tabel ke samping untuk melihat kolom lainnya.';
+            hint.hidden = true;
+            region.before(hint);
+
+            const updateHint = () => {
+                const overflow = region.clientWidth > 0 && region.scrollWidth > region.clientWidth + 1;
+                hint.hidden = !overflow;
+                if (overflow) {
+                    region.tabIndex = 0;
+                    region.setAttribute('role', 'region');
+                    region.setAttribute('aria-label', 'Tabel data');
+                    region.setAttribute('aria-describedby', hint.id);
+                } else {
+                    ['tabindex', 'role', 'aria-label', 'aria-describedby'].forEach(name => region.removeAttribute(name));
+                }
+            };
+            const observer = new ResizeObserver(updateHint);
+            observer.observe(region);
+            observer.observe(table);
+            updateHint();
+        });
+
+        document.getElementById('dashboard-validation')?.focus();
     </script>
 
     {{-- Stack for Additional Page-Specific Scripts --}}

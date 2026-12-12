@@ -27,7 +27,7 @@ class SubjectController extends Controller
 
         Subject::create($request->all());
 
-        return redirect()->route('subjects.index')->with('success', 'Subject created successfully.');
+        return redirect()->route('subjects.index')->with('success', 'Mata pelajaran berhasil ditambahkan.');
     }
 
     public function edit($id)
@@ -47,6 +47,6 @@ class SubjectController extends Controller
 
         $subject->update($request->all());
 
-        return redirect()->route('subjects.index')->with('success', 'Subject updated successfully.');
+        return redirect()->route('subjects.index')->with('success', 'Mata pelajaran berhasil diperbarui.');
     }
 }

@@ -376,8 +376,6 @@
 @endsection
 
 @section('content')
-    <main>
-
         {{-- BANNER --}}
         <section class="profile-banner">
             <img src="{{ $settings->profile_banner_photo ? \App\Helpers\ImageOptimizer::getImageUrl($settings->profile_banner_photo) : asset('image/homePic/1.jpg') }}" alt="Banner UPT SPF SMPN 14 BULUKUMBA" class="img-fluid">
@@ -400,7 +398,7 @@
         {{-- HERO KEPALA SEKOLAH --}}
         <section class="section-wrapper">
             <div class="container">
-                <h1 class="section-title">Kepala Sekolah</h1>
+                <h2 class="section-title">Kepala Sekolah</h2>
                 <p class="section-title-desc">Pimpinan UPT SPF SMPN 14 BULUKUMBA</p>
 
                 <div class="row align-items-center justify-content-center">
@@ -631,5 +629,4 @@
             </div>
         </section>
 
-    </main>
 @endsection

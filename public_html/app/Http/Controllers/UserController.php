@@ -13,11 +13,20 @@ use App\Helpers\ImageOptimizer;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::simplePaginate(8); // Menggunakan pagination dengan 8 item per halaman
-        $subjects = Subject::all();
-        return view('backend.usersManage.index', compact('users', 'subjects'));
+        $term = $request->query('q');
+        $search = is_string($term) ? mb_substr(trim($term), 0, 100) : '';
+        $users = User::with('subject')
+            ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query
+                ->whereLike('name', "%{$search}%")
+                ->orWhereLike('email', "%{$search}%")))
+            ->orderBy('name')
+            ->orderBy('id')
+            ->simplePaginate(8)
+            ->appends(['q' => $search]);
+
+        return view('backend.usersManage.index', compact('users', 'search'));
     }
 
     public function create()
@@ -68,7 +77,7 @@ class UserController extends Controller
 
         $user = User::create($data);
 
-        return redirect()->route('users.index')->with('success', 'User berhasil ditambahkan');
+        return redirect()->route('users.index')->with('success', 'Pengguna berhasil ditambahkan');
     }
 
     public function edit(User $user)
@@ -125,7 +134,7 @@ class UserController extends Controller
             $user->update(['password' => Hash::make($request->new_password)]);
         }
     
-        return redirect()->route('users.index')->with('success', 'User berhasil diperbarui');
+        return redirect()->route('users.index')->with('success', 'Pengguna berhasil diperbarui');
     }
 
     public function destroy(User $user)
@@ -138,6 +147,6 @@ class UserController extends Controller
         // Hapus user dari database
         $user->delete();
 
-        return redirect()->route('users.index')->with('success', 'User berhasil dihapus');
+        return redirect()->route('users.index')->with('success', 'Pengguna berhasil dihapus');
     }
 }

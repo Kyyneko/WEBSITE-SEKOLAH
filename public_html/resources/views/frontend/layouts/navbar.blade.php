@@ -45,10 +45,7 @@
                             <li><a class="dropdown-item text-white" href="{{ url('/wargaSekolah/dataGuru') }}">Data Guru</a></li>
                             <li><a class="dropdown-item text-white" href="{{ url('/wargaSekolah/dataStaff') }}">Data Staff</a></li>
                             <li>
-                                <a class="dropdown-item text-white" target="_blank"
-                                   href="https://forms.gle/SBm81m6NwGPKLCpo7">
-                                    Alumni
-                                </a>
+                                <a class="dropdown-item text-white" href="{{ url('/wargaSekolah/alumni') }}">Pendataan Alumni</a>
                             </li>
                         </ul>
                     </li>
@@ -73,7 +70,7 @@
                         <a class="nav-link dropdown-toggle {{ Str::startsWith(request()->path(), ['article', 'ekstrakurikuler', 'fasilitas', 'prestasi', 'galeri']) ? 'active' : '' }}"
                            href="#" id="dropdownLainnya" role="button" data-bs-toggle="dropdown"
                            aria-expanded="false">
-                            Lainnya
+                            Informasi Sekolah
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="dropdownLainnya">
                             <li><a class="dropdown-item text-white" href="{{ url('/article') }}">Artikel</a></li>
@@ -87,7 +84,7 @@
                     <li class="nav-item px-2">
                         <a class="nav-link {{ request()->is('login') ? 'active' : '' }}"
                            href="{{ url('/login') }}">
-                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <i class="fa-solid fa-right-to-bracket me-1" aria-hidden="true"></i> Masuk
                         </a>
                     </li>
                 </ul>

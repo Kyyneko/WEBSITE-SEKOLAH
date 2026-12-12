@@ -133,7 +133,7 @@
                                     <div class="card-body">
                                         <p class="card-text fw-bold" style="font-size: 9px;">
                                             {{ $article->user->name }} <br>
-                                            {{ $article->created_at->formatLocalized('%A, %d %B %Y') }}
+                                            {{ $article->created_at->locale('id')->translatedFormat('l, d F Y') }}
                                         </p>
                                         <hr>
                                         <p class="card-text">

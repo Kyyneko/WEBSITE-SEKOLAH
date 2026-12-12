@@ -20,11 +20,6 @@
             </div>
 
             {{-- Flash Messages --}}
-            @if(session('success'))
-                <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
-                    <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
-                </div>
-            @endif
             @if(session('error'))
                 <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
                     <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}

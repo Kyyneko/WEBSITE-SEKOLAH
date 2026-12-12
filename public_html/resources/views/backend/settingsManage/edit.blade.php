@@ -6,39 +6,7 @@
     </x-slot>
 
     <div class="py-6">
-        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            {{-- Success Message Alert --}}
-            @if(session('success'))
-                <div class="mb-6 p-4 bg-emerald-50 border-l-4 border-emerald-500 rounded-lg shadow-sm animate-fade-in flex items-center justify-between">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center mr-3 flex-shrink-0 text-emerald-600">
-                            <i class="fas fa-check-circle text-md"></i>
-                        </div>
-                        <span class="text-sm font-medium text-emerald-800">{{ session('success') }}</span>
-                    </div>
-                    <button type="button" class="text-emerald-400 hover:text-emerald-600" onclick="this.parentElement.remove()">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            @endif
-
-            {{-- Error Message Alert --}}
-            @if($errors->any())
-                <div class="mb-6 p-4 bg-rose-50 border-l-4 border-rose-500 rounded-lg shadow-sm">
-                    <div class="flex items-center mb-3">
-                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center mr-3 flex-shrink-0 text-rose-600">
-                            <i class="fas fa-exclamation-circle text-md"></i>
-                        </div>
-                        <span class="text-sm font-bold text-rose-800">Mohon perbaiki kesalahan berikut:</span>
-                    </div>
-                    <ul class="list-disc list-inside text-xs text-rose-700 space-y-1 pl-11">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
+        <div class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
             {{-- Page Header Card --}}
             <div class="dash-header-card mb-5 relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 to-indigo-950 p-6 text-white shadow-lg border border-slate-800">
                 <div class="dash-header-card-content flex items-center gap-4 relative z-10">
@@ -47,7 +15,7 @@
                     </div>
                     <div>
                         <h3 class="dash-header-card-title text-lg font-bold">Pengaturan Portal Sekolah</h3>
-                        <p class="dash-header-card-desc text-xs text-slate-300">Ubah identitas, visi-misi, teks halaman, dan profil kepala sekolah secara live.</p>
+                        <p class="dash-header-card-desc text-xs text-slate-300">Perubahan tampil di situs sekolah setelah Anda menyimpannya.</p>
                     </div>
                 </div>
                 <div class="absolute -top-12 -right-8 w-44 h-44 rounded-full bg-white/5 blur-xl"></div>
@@ -55,36 +23,36 @@
             </div>
 
             <div class="bg-white overflow-hidden shadow-lg rounded-2xl border border-slate-100">
-                <div class="p-6 sm:p-8">
+                <div class="p-3 sm:p-8">
 
                     {{-- Tabs Navigation --}}
-                    <div class="flex border-b border-slate-200 mb-6 overflow-x-auto whitespace-nowrap scrollbar-thin pb-1">
-                        <button type="button" onclick="switchTab('tab-identitas')" id="btn-tab-identitas" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
+                    <div class="settings-tabs" role="tablist" aria-label="Bagian pengaturan sekolah">
+                        <button type="button" role="tab" aria-controls="tab-identitas" aria-selected="true" tabindex="0" id="btn-tab-identitas" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
                             <i class="fas fa-id-card mr-2 text-md"></i>Identitas Sekolah
                         </button>
-                        <button type="button" onclick="switchTab('tab-kepsek')" id="btn-tab-kepsek" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
+                        <button type="button" role="tab" aria-controls="tab-kepsek" aria-selected="false" tabindex="-1" id="btn-tab-kepsek" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
                             <i class="fas fa-user-tie mr-2 text-md"></i>Profil Kepala Sekolah
                         </button>
-                        <button type="button" onclick="switchTab('tab-visimisi')" id="btn-tab-visimisi" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
+                        <button type="button" role="tab" aria-controls="tab-visimisi" aria-selected="false" tabindex="-1" id="btn-tab-visimisi" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
                             <i class="fas fa-bullseye mr-2 text-md"></i>Visi & Misi
                         </button>
-                        <button type="button" onclick="switchTab('tab-kontak')" id="btn-tab-kontak" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
+                        <button type="button" role="tab" aria-controls="tab-kontak" aria-selected="false" tabindex="-1" id="btn-tab-kontak" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
                             <i class="fas fa-map-marked-alt mr-2 text-md"></i>Kontak & Alamat
                         </button>
-                        <button type="button" onclick="switchTab('tab-teks')" id="btn-tab-teks" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
+                        <button type="button" role="tab" aria-controls="tab-teks" aria-selected="false" tabindex="-1" id="btn-tab-teks" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
                             <i class="fas fa-file-alt mr-2 text-md"></i>Teks Halaman
                         </button>
-                        <button type="button" onclick="switchTab('tab-foto')" id="btn-tab-foto" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
+                        <button type="button" role="tab" aria-controls="tab-foto" aria-selected="false" tabindex="-1" id="btn-tab-foto" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-indigo-600 focus:outline-none flex items-center">
                             <i class="fas fa-images mr-2 text-md"></i>Foto Website
                         </button>
                     </div>
 
-                    <form action="{{ route('settings.update') }}" method="POST" enctype="multipart/form-data">
+                    <form id="school-settings-form" action="{{ route('settings.update') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
                         {{-- TAB 1: IDENTITAS SEKOLAH --}}
-                        <div id="tab-identitas" class="tab-content block space-y-6">
+                        <div id="tab-identitas" role="tabpanel" aria-labelledby="btn-tab-identitas" class="tab-content block space-y-6">
 
                             {{-- Maintenance Mode Section --}}
                             <div class="settings-card bg-amber-50/40 rounded-xl p-5 border border-amber-100">
@@ -202,7 +170,7 @@
                         </div>
 
                         {{-- TAB 2: PROFIL KEPALA SEKOLAH --}}
-                        <div id="tab-kepsek" class="tab-content hidden space-y-6">
+                        <div id="tab-kepsek" role="tabpanel" aria-labelledby="btn-tab-kepsek" class="tab-content hidden space-y-6">
                             <div class="settings-card bg-slate-50/50 rounded-xl p-5 border border-slate-100">
                                 <h4 class="text-sm font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 flex items-center"><i class="fas fa-user-circle text-indigo-600 mr-2"></i>Identitas Kepala Sekolah</h4>
                                 
@@ -254,7 +222,7 @@
                         </div>
 
                         {{-- TAB 3: VISI & MISI --}}
-                        <div id="tab-visimisi" class="tab-content hidden space-y-6">
+                        <div id="tab-visimisi" role="tabpanel" aria-labelledby="btn-tab-visimisi" class="tab-content hidden space-y-6">
                             <div class="settings-card bg-slate-50/50 rounded-xl p-5 border border-slate-100">
                                 <h4 class="text-sm font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 flex items-center"><i class="fas fa-gem text-indigo-600 mr-2"></i>Arah Strategis & Pedoman</h4>
                                 
@@ -277,7 +245,7 @@
                         </div>
 
                         {{-- TAB 4: KONTAK & ALAMAT --}}
-                        <div id="tab-kontak" class="tab-content hidden space-y-6">
+                        <div id="tab-kontak" role="tabpanel" aria-labelledby="btn-tab-kontak" class="tab-content hidden space-y-6">
                             <div class="settings-card bg-slate-50/50 rounded-xl p-5 border border-slate-100">
                                 <h4 class="text-sm font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 flex items-center"><i class="fas fa-address-book text-indigo-600 mr-2"></i>Informasi Kontak & Google Maps</h4>
                                 
@@ -300,7 +268,7 @@
                         </div>
                         
                         {{-- TAB 5: TEKS HALAMAN --}}
-                        <div id="tab-teks" class="tab-content hidden space-y-6">
+                        <div id="tab-teks" role="tabpanel" aria-labelledby="btn-tab-teks" class="tab-content hidden space-y-6">
                             <div class="settings-card bg-slate-50/50 rounded-xl p-5 border border-slate-100">
                                 <h4 class="text-sm font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 flex items-center"><i class="fas fa-home text-indigo-600 mr-2"></i>Teks Halaman Utama (Beranda)</h4>
                                 
@@ -343,7 +311,7 @@
                         </div>
 
                         {{-- TAB 6: FOTO WEBSITE --}}
-                        <div id="tab-foto" class="tab-content hidden space-y-6">
+                        <div id="tab-foto" role="tabpanel" aria-labelledby="btn-tab-foto" class="tab-content hidden space-y-6">
                             <div class="settings-card bg-slate-50/50 rounded-xl p-5 border border-slate-100">
                                 <h4 class="text-sm font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 flex items-center"><i class="fas fa-images text-indigo-600 mr-2"></i>Dokumentasi Banner & Carousel Sekolah</h4>
                                 
@@ -467,7 +435,7 @@
                         </div>
 
                         {{-- Action Buttons --}}
-                        <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-end space-x-3">
+                        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
                             <a href="{{ route('dashboard') }}" class="py-2.5 px-6 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all flex items-center shadow-sm">
                                 <i class="fas fa-times mr-2 text-sm"></i>Batal
                             </a>
@@ -500,7 +468,25 @@
             }
         }
 
-        /* Sleek Premium Tab Buttons */
+        .settings-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+            gap: .4rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .settings-tabs .tab-btn {
+            min-height: 2.75rem;
+            padding: .5rem .6rem;
+            border-radius: .5rem;
+            background: #f1f5f9;
+            color: #33485e;
+            text-align: left;
+        }
+
+        .settings-tabs .tab-btn.active-tab { background: #e9f0fd; }
+
+        /* Tab buttons */
         .tab-btn {
             position: relative;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -567,11 +553,40 @@
     <script>
         // Real-time dynamic tab active states
         document.addEventListener('DOMContentLoaded', function() {
-            // Set initial active tab state
-            const initialTabBtn = document.getElementById('btn-tab-identitas');
-            if (initialTabBtn) {
-                initialTabBtn.classList.add('active-tab');
-            }
+            const tabs = [...document.querySelectorAll('.settings-tabs [role="tab"]')];
+            const tabList = document.querySelector('.settings-tabs');
+            const settingsForm = document.getElementById('school-settings-form');
+            const errorFields = @js(array_keys($errors->getBag('default')->getMessages()));
+            const errorInput = [...settingsForm.elements].find(input => errorFields.includes(input.name));
+
+            switchTab(errorInput?.closest('[role="tabpanel"]')?.id ?? tabs[0].getAttribute('aria-controls'));
+            tabs.forEach(tab => tab.addEventListener('click', () => switchTab(tab.getAttribute('aria-controls'))));
+
+            tabList.addEventListener('keydown', event => {
+                const current = tabs.indexOf(event.target);
+                if (current < 0) return;
+                const targets = {
+                    ArrowRight: (current + 1) % tabs.length,
+                    ArrowLeft: (current - 1 + tabs.length) % tabs.length,
+                    Home: 0,
+                    End: tabs.length - 1,
+                };
+                const next = targets[event.key];
+                if (next === undefined) return;
+                event.preventDefault();
+                tabs[next].focus();
+                switchTab(tabs[next].getAttribute('aria-controls'));
+            });
+
+            let revealedInvalid = false;
+            settingsForm.addEventListener('invalid', event => {
+                if (revealedInvalid) return;
+                const panel = event.target.closest('[role="tabpanel"]');
+                if (!panel) return;
+                switchTab(panel.id);
+                revealedInvalid = true;
+                queueMicrotask(() => { revealedInvalid = false; });
+            }, true);
 
             // AJAX Maintenance Toggle Listener with Confirmation Dialog
             const maintenanceToggle = document.getElementById('is_maintenance');
@@ -681,31 +696,19 @@
             }
         });
 
-        // Tab switcher with animation support
         function switchTab(tabId) {
-            // Hide all tab contents
-            const tabContents = document.querySelectorAll('.tab-content');
-            tabContents.forEach(content => {
-                content.classList.add('hidden');
-                content.classList.remove('block');
+            document.querySelectorAll('#school-settings-form [role="tabpanel"]').forEach(panel => {
+                const active = panel.id === tabId;
+                panel.classList.toggle('hidden', !active);
+                panel.classList.toggle('block', active);
             });
 
-            // Show active tab content
-            const activeContent = document.getElementById(tabId);
-            activeContent.classList.remove('hidden');
-            activeContent.classList.add('block');
-
-            // Deactivate all tab buttons
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            tabButtons.forEach(btn => {
-                btn.classList.remove('active-tab');
+            document.querySelectorAll('.settings-tabs [role="tab"]').forEach(tab => {
+                const active = tab.getAttribute('aria-controls') === tabId;
+                tab.classList.toggle('active-tab', active);
+                tab.setAttribute('aria-selected', String(active));
+                tab.tabIndex = active ? 0 : -1;
             });
-
-            // Activate active tab button
-            const activeBtn = document.getElementById('btn-' + tabId);
-            if (activeBtn) {
-                activeBtn.classList.add('active-tab');
-            }
         }
 
         // Live Image Preview Functionality

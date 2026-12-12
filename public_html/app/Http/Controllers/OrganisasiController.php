@@ -51,7 +51,7 @@ class OrganisasiController extends Controller
         ]);
 
 
-        return redirect()->route('organisasi.index')->with('success', 'Organisasi created successfully.');
+        return redirect()->route('organisasi.index')->with('success', 'Organisasi berhasil ditambahkan.');
     }
 
     public function edit(Organisasi $organisasi)
@@ -107,7 +107,7 @@ class OrganisasiController extends Controller
         $organisasi->save();
 
         return redirect()->route('organisasi.index')
-            ->with('success', 'Organisasi updated successfully');
+            ->with('success', 'Organisasi berhasil diperbarui.');
     }
 
 
@@ -120,7 +120,7 @@ class OrganisasiController extends Controller
             }
         }
         $organisasi->delete();
-        return redirect()->route('organisasi.index')->with('success', 'Organisasi deleted successfully');
+        return redirect()->route('organisasi.index')->with('success', 'Organisasi berhasil dihapus.');
     }
 
     private function generateUniqueSlug($title, $id = 0)

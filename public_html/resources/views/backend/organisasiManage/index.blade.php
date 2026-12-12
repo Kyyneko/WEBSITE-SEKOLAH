@@ -73,11 +73,11 @@
                                             @endif
                                         </td>
                                         <td class="text-center align-middle">
-                                            <div class="d-flex justify-content-center gap-1">
-                                                <a href="{{ route('organisasi.edit', $organisasi->id) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i></a>
+                                            <div class="d-flex justify-content-center flex-wrap gap-1">
+                                                <a href="{{ route('organisasi.edit', $organisasi->id) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit" aria-hidden="true"></i> Ubah</a>
                                                 <form action="{{ route('organisasi.destroy', $organisasi->id) }}" method="POST" class="d-inline" id="delete-form-{{ $organisasi->id }}" onsubmit="return confirmDelete('delete-form-{{ $organisasi->id }}')">
                                                     @csrf @method('DELETE')
-                                                    <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                                    <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash" aria-hidden="true"></i> Hapus</button>
                                                 </form>
                                             </div>
                                         </td>

@@ -141,7 +141,7 @@
         <h1 class="article-title">{{ $ekstrakurikuler->nama }}</h1>
 
         <div class="article-info">
-            <p>Published: {{ $ekstrakurikuler->created_at->formatLocalized('%A, %d %B %Y') }}</p>
+            <p>Diterbitkan {{ $ekstrakurikuler->created_at->locale('id')->translatedFormat('l, d F Y') }}</p>
         </div>
 
         @if (!empty($photos) && isset($photos[0]))

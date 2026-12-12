@@ -13,19 +13,21 @@ use App\Helpers\ImageOptimizer;
 class ArticleController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
-    
-        $articles = Article::with(['organisasi', 'user'])->when($user->role === 'admin', function ($query) {
-            return $query->get();
-        }, function ($query) use ($user) {
-            return $query->where('author_id', $user->id)->get();
-        });
-    
-        return view('backend.articleManage.index', compact('articles'));
+        $term = $request->query('q');
+        $search = is_string($term) ? mb_substr(trim($term), 0, 100) : '';
+        $articles = Article::with(['organisasi', 'user'])
+            ->when($user->role !== 'admin', fn ($query) => $query->where('author_id', $user->id))
+            ->when($search !== '', fn ($query) => $query->whereLike('title', "%{$search}%"))
+            ->latest('id')
+            ->simplePaginate(10)
+            ->appends(['q' => $search]);
+
+        return view('backend.articleManage.index', compact('articles', 'search'));
     }
-    
+
     // Create
     public function create()
     {
@@ -83,7 +85,7 @@ class ArticleController extends Controller
         ]);
 
         return redirect()->route('articles.index')
-            ->with('success', 'Article created successfully.');
+            ->with('success', 'Artikel berhasil ditambahkan.');
     }
 
     // Edit
@@ -154,7 +156,7 @@ class ArticleController extends Controller
         $article->save();
     
         return redirect()->route('articles.index')
-            ->with('success', 'Article updated successfully');
+            ->with('success', 'Artikel berhasil diperbarui.');
     }
 
     public function destroy(Article $article)
@@ -171,7 +173,7 @@ class ArticleController extends Controller
         // Hapus artikel
         $article->delete();
         return redirect()->route('articles.index')
-            ->with('success', 'Article deleted successfully');
+            ->with('success', 'Artikel berhasil dihapus.');
     }
 
     // Fungsi untuk menghasilkan slug unik berdasarkan judul baru

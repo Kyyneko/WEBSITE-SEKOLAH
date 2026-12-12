@@ -39,11 +39,7 @@
                                 @forelse ($subjects as $subject)
                                     <tr>
                                         <td class="text-center align-middle">
-                                            @if(method_exists($subjects, 'currentPage'))
-                                                {{ ($subjects->currentPage() - 1) * $subjects->perPage() + $loop->iteration }}
-                                            @else
-                                                {{ $loop->iteration }}
-                                            @endif
+                                            <x-admin-pagination :items="$subjects" />
                                         </td>
                                         <td class="align-middle">
                                             <div class="d-flex align-items-center gap-2">
@@ -55,11 +51,11 @@
                                             {!! Str::limit(strip_tags($subject->description), 100) !!}
                                         </td>
                                         <td class="text-center align-middle">
-                                            <div class="d-flex justify-content-center gap-1">
-                                                <a href="{{ route('subjects.edit', $subject->id) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i></a>
+                                            <div class="d-flex justify-content-center flex-wrap gap-1">
+                                                <a href="{{ route('subjects.edit', $subject->id) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit" aria-hidden="true"></i> Ubah</a>
                                                 <form action="{{ route('subjects.destroy', $subject->id) }}" method="POST" class="d-inline" id="delete-form-{{ $subject->id }}" onsubmit="return confirmDelete('delete-form-{{ $subject->id }}')">
                                                     @csrf @method('DELETE')
-                                                    <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                                    <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash" aria-hidden="true"></i> Hapus</button>
                                                 </form>
                                             </div>
                                         </td>

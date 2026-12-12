@@ -20,24 +20,7 @@
                         </a>
                     </div>
 
-                    {{-- Stats Row --}}
-                    <div class="art-stat-row">
-                        <div class="art-stat-card">
-                            <div class="art-stat-icon" style="background: rgba(37,99,235,0.08); color: #2563eb;">
-                                <i class="fas fa-newspaper"></i>
-                            </div>
-                            <div>
-                                <div class="art-stat-value">
-                                    @if(method_exists($articles, 'total'))
-                                        {{ $articles->total() }}
-                                    @else
-                                        {{ $articles->count() }}
-                                    @endif
-                                </div>
-                                <div class="art-stat-label">Total Artikel</div>
-                            </div>
-                        </div>
-                    </div>
+                    <x-admin-list-search :action="route('articles.index')" :value="$search" label="Cari judul artikel" />
                 </div>
             </div>
 
@@ -157,15 +140,15 @@
 
                                         <td class="text-center align-middle">
                                             <span class="badge badge-primary">
-                                                {{ Str::limit($article->user->name, 20) }}
+                                                {{ Str::limit($article->user?->name ?? 'Penulis tidak tersedia', 30) }}
                                             </span>
                                         </td>
                                         
                                         <td class="text-center align-middle">
-                                            <div class="d-flex justify-content-center gap-1">
+                                            <div class="d-flex justify-content-center flex-wrap gap-1">
                                                 <a href="{{ route('articles.edit', $article->id) }}" 
                                                    class="btn btn-sm btn-warning">
-                                                    <i class="fas fa-edit"></i>
+                                                    <i class="fas fa-edit" aria-hidden="true"></i> Ubah
                                                 </a>
                                                  <form action="{{ route('articles.destroy', $article->id) }}" 
                                                        method="POST" class="d-inline" id="delete-form-{{ $article->id }}"
@@ -173,7 +156,7 @@
                                                      @csrf
                                                      @method('DELETE')
                                                      <button type="submit" class="btn btn-sm btn-danger">
-                                                         <i class="fas fa-trash"></i>
+                                                         <i class="fas fa-trash" aria-hidden="true"></i> Hapus
                                                      </button>
                                                  </form>
                                             </div>
@@ -181,16 +164,18 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center py-5">
+                                        <td colspan="6" class="text-center py-5">
                                             <div class="art-empty">
                                                 <i class="fas fa-newspaper"></i>
-                                                <p>Belum ada artikel</p>
+                                                <p>{{ $search === '' ? 'Belum ada artikel' : 'Tidak ada artikel yang cocok dengan pencarian.' }}</p>
+                                                @if ($search === '')
                                                 <small>Klik "Tambah Artikel" untuk mulai menulis</small>
                                                 <div class="mt-3">
                                                     <a href="{{ route('articles.create') }}" class="btn btn-primary btn-sm">
                                                         <i class="fas fa-plus me-1"></i> Tambah Artikel Pertama
                                                     </a>
                                                 </div>
+                                                @endif
                                             </div>
                                         </td>
                                     </tr>
@@ -199,17 +184,7 @@
                         </table>
                     </div>
 
-                    {{-- Pagination --}}
-                    @if(method_exists($articles, 'links'))
-                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mt-3 pt-3" style="border-top: 1px solid var(--dash-border);">
-                            <div style="font-size: 0.78rem; color: var(--dash-text-light);">
-                                Menampilkan <strong>{{ $articles->firstItem() ?? 0 }}</strong> – 
-                                <strong>{{ $articles->lastItem() ?? 0 }}</strong> dari 
-                                <strong>{{ $articles->total() }}</strong> artikel
-                            </div>
-                            <div>{{ $articles->links() }}</div>
-                        </div>
-                    @endif
+                    <x-admin-pagination :items="$articles" />
                 </div>
             </div>
 
@@ -225,46 +200,6 @@
         }
 
         /* Stat */
-        .art-stat-row {
-            display: flex;
-            gap: 0.75rem;
-        }
-
-        .art-stat-card {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--dash-border);
-            border-radius: 10px;
-        }
-
-        .art-stat-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-
-        .art-stat-value {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--dash-text);
-            line-height: 1.2;
-        }
-
-        .art-stat-label {
-            font-size: 0.65rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--dash-text-light);
-        }
-
         /* Table items */
         .art-file-icon {
             width: 34px;

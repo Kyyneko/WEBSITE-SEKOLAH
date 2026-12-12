@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Create New Subject') }}
+            {{ __('Tambah Mata Pelajaran') }}
         </h2>
     </x-slot>
 
@@ -51,17 +51,13 @@
 
                         <!-- Description Field with Trix Editor -->
                         <div class="mb-4">
-                            <label for="description" class="form-label font-weight-bold">
+                            <label for="description-editor" class="form-label font-weight-bold">
                                 <i class="fas fa-align-left text-success mr-1"></i>Deskripsi
                                 <span class="text-danger">*</span>
                             </label>
                             <div class="trix-wrapper">
-                                <textarea id="description" 
-                                          name="description" 
-                                          class="form-control @error('description') is-invalid @enderror" 
-                                          style="display:none;"
-                                          required>{{ old('description') }}</textarea>
-                                <trix-editor input="description" 
+                                <input type="hidden" id="description" name="description" value="{{ old('description') }}">
+                                <trix-editor id="description-editor" input="description" required
                                              placeholder="Tuliskan deskripsi mata pelajaran, tujuan pembelajaran, atau informasi penting lainnya..."></trix-editor>
                             </div>
                             @error('description')

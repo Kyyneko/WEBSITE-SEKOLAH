@@ -240,6 +240,32 @@
         }
     }
 
+    .home-shortcuts {
+        padding: 1rem 0 1.5rem;
+    }
+
+    .home-shortcuts .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+        gap: .65rem;
+    }
+
+    .home-shortcuts a {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        min-height: 2.75rem;
+        padding: .65rem .8rem;
+        border: 1px solid #b9cde5;
+        border-radius: .65rem;
+        color: #173f70;
+        background: #f7faff;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .home-shortcuts a:is(:hover, :focus-visible) { background: #eaf2fe; text-decoration: underline; }
+
     /* ============================
        FEATURES SECTION
     ============================ */
@@ -681,6 +707,15 @@
         </div>
     </section>
 
+    <nav class="home-shortcuts" aria-label="Akses cepat">
+        <div class="container">
+            <a href="#pengumuman"><i class="fas fa-bullhorn" aria-hidden="true"></i> Pengumuman</a>
+            <a href="{{ url('/prestasi') }}"><i class="fas fa-trophy" aria-hidden="true"></i> Prestasi</a>
+            <a href="{{ url('/ekstrakurikuler') }}"><i class="fas fa-users" aria-hidden="true"></i> Ekskul</a>
+            <a href="#kontak"><i class="fas fa-envelope" aria-hidden="true"></i> Kontak</a>
+        </div>
+    </nav>
+
     {{-- Fitur & Keunggulan --}}
     <section class="section-features">
         <div class="container">
@@ -902,7 +937,7 @@
     </section>
 
     {{-- Pengumuman / Iklan --}}
-    <section class="section-ads">
+    <section class="section-ads" id="pengumuman">
         <div class="container">
             <div class="section-heading" data-aos="fade-up">
                 <h2>Pengumuman & Informasi</h2>

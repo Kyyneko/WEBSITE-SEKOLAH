@@ -1,5 +1,5 @@
 <!-- Footer -->
-<footer class="site-footer" data-aos="fade-up" data-aos-duration="600">
+<footer class="site-footer" id="kontak">
 
     {{-- Wave Separator --}}
     <div class="footer-wave">
@@ -10,21 +10,6 @@
 
     {{-- Main Footer Content --}}
     <div class="footer-main">
-        {{-- Section: Social media --}}
-        <section class="footer-social">
-            <div class="container d-flex flex-wrap justify-content-between align-items-center">
-                <div class="mb-2 mb-md-0">
-                    <span class="social-text">Ikuti kami di media sosial</span>
-                </div>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-        </section>
-
         {{-- Section: Links --}}
         <section class="footer-links">
             <div class="container">
@@ -66,19 +51,28 @@
                     {{-- Column: Contact --}}
                     <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
                         <h6 class="footer-heading">Hubungi Kami</h6>
+                        @php
+                            $publicSettings = $settings ?? \App\Models\SchoolSetting::first();
+                            $publicEmail = filter_var($publicSettings?->email, FILTER_VALIDATE_EMAIL);
+                            $publicPhone = preg_replace('/[^+0-9]/', '', $publicSettings?->phone ?? '');
+                        @endphp
                         <ul class="footer-contact">
                             <li>
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Kec. Bulukumpa, Kab. Bulukumba, Sulawesi Selatan</span>
+                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                <span>{{ $publicSettings?->address ?: 'Kec. Bulukumpa, Kab. Bulukumba, Sulawesi Selatan' }}</span>
                             </li>
-                            <li>
-                                <i class="fas fa-envelope"></i>
-                                <span>info@smpn14bulukumba.sch.id</span>
-                            </li>
-                            <li>
-                                <i class="fas fa-phone"></i>
-                                <span>(0413) XXXXXXX</span>
-                            </li>
+                            @if ($publicEmail)
+                                <li>
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    <a href="mailto:{{ $publicEmail }}">{{ $publicEmail }}</a>
+                                </li>
+                            @endif
+                            @if ($publicPhone && $publicPhone !== '08123456789')
+                                <li>
+                                    <i class="fas fa-phone" aria-hidden="true"></i>
+                                    <a href="tel:{{ $publicPhone }}">{{ $publicSettings->phone }}</a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                 </div>
@@ -89,7 +83,7 @@
     {{-- Copyright --}}
     <div class="footer-copyright">
         <div class="container text-center">
-            <p>&copy; {{ date('Y') }} UPT SPF SMPN 14 BULUKUMBA. All Rights Reserved.</p>
+            <p>&copy; {{ date('Y') }} UPT SPF SMPN 14 BULUKUMBA. Seluruh hak cipta dilindungi.</p>
         </div>
     </div>
 </footer>
@@ -116,45 +110,7 @@
         color: rgba(255, 255, 255, 0.9);
     }
 
-    /* Social Section */
-    .footer-social {
-        padding: 1.25rem 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .social-text {
-        font-weight: 500;
-        font-size: 0.9rem;
-        letter-spacing: 0.02em;
-    }
-
-    .social-links {
-        display: flex;
-        gap: 0.75rem;
-    }
-
-    .social-links a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.1);
-        color: rgba(255, 255, 255, 0.85);
-        text-decoration: none;
-        transition: all 0.3s ease;
-        font-size: 0.9rem;
-    }
-
-    .social-links a:hover {
-        background: rgba(255, 255, 255, 0.2);
-        color: #ffffff;
-        transform: translateY(-3px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Links Section */
+    /* Footer links */
     .footer-links {
         padding: 3rem 0 2rem;
     }
@@ -245,6 +201,8 @@
         color: rgba(255, 255, 255, 0.7);
         align-items: flex-start;
     }
+
+    .footer-contact a { color: inherit; overflow-wrap: anywhere; text-underline-offset: .2em; }
 
     .footer-contact li i {
         color: var(--color-accent, #0d9488);

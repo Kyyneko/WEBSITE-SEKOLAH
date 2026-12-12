@@ -1,43 +1,13 @@
-@extends('frontend/main')
-
-@section('style')
-    <link rel="stylesheet" href="{{ asset('css/frontend/alumni.css') }}">
-@endsection
+@extends('frontend.main')
 
 @section('content')
-    <div class="dataSiswa text-center" style="margin-top: 70px">
-        <div class="title p-5">
-            DATA ALUMNI
+    <section class="container py-5">
+        <div class="mx-auto p-4 p-md-5 rounded-4 border bg-light" style="max-width: 42rem;">
+            <h1 class="h2 fw-bold mb-3">Pendataan Alumni</h1>
+            <p class="mb-4">Jika Anda lulusan SMPN 14 Bulukumba, buka formulir pendataan untuk mengirim atau memperbarui informasi alumni.</p>
+            <a class="btn btn-primary" href="https://forms.gle/SBm81m6NwGPKLCpo7" target="_blank" rel="noopener">
+                Buka formulir pendataan (tab baru)
+            </a>
         </div>
-        <table class="table table-bordered mb-5">
-            <thead>
-                <tr>
-                    <th scope="col">Nama</th>
-                    <th scope="col">Tempat,Tanggal Lahir</th>
-                    <th scope="col">Alamat</th>
-                    <th scope="col">Angkatan</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Mahendra Kirana M.B</td>
-                    <td>Palopo, 21 Agustus 2004</td>
-                    <td>Bulukumba</td>
-                    <td>2019</td>
-                </tr>
-                <tr>
-                    <td>Alfian</td>
-                    <td>Jacob</td>
-                    <td>Thornton</td>
-                    <td>@fat</td>
-                </tr>
-                <tr>
-                    <td>Dwi</td>
-                    <td>Larry the Bird</td>
-                    <td>Haii</td>
-                    <td>Maaa</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    </section>
 @endsection

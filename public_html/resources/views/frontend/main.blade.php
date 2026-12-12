@@ -123,34 +123,18 @@
             box-shadow: var(--shadow-xl);
         }
 
-        /* Page loader */
-        .page-loader {
+        html:not(.aos-ready) [data-aos] {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
+        .public-skip:focus {
             position: fixed;
-            inset: 0;
-            background: #ffffff;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-
-        .page-loader.loaded {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .loader-spinner {
-            width: 40px;
-            height: 40px;
-            border: 3px solid var(--color-border);
-            border-top-color: var(--color-primary-light);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+            inset: .5rem auto auto .5rem;
+            z-index: 1100;
+            padding: .6rem .85rem;
+            background: #fff;
+            color: #1e3a5f;
         }
 
         /* Breadcrumb global style */
@@ -189,17 +173,16 @@
 </head>
 <body>
 
-    {{-- Page Loader --}}
-    <div class="page-loader" id="pageLoader">
-        <div class="loader-spinner"></div>
-    </div>
+    <a class="public-skip visually-hidden-focusable" href="#public-content">Langsung ke isi halaman</a>
 
     {{-- Navbar & Footer disembunyikan khusus halaman login --}}
     @unless (request()->is('login'))
         @include('frontend.layouts.navbar')
     @endunless
 
-    @yield('content')
+    <main id="public-content" tabindex="-1">
+        @yield('content')
+    </main>
 
     @unless (request()->is('login'))
         @include('frontend.layouts.footer')
@@ -220,18 +203,10 @@
 
     {{-- Global Scripts --}}
     <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 80
-        });
-
-        // Page loader
-        window.addEventListener('load', function() {
-            document.getElementById('pageLoader').classList.add('loaded');
-        });
+        if (window.AOS && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            AOS.init({ duration: 600, easing: 'ease-out-cubic', once: true, offset: 64 });
+            document.documentElement.classList.add('aos-ready');
+        }
 
         // Back to top
         const backToTop = document.getElementById('backToTop');

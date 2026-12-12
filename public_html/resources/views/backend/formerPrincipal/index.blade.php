@@ -7,12 +7,6 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
 
             {{-- Flash Messages --}}
-            @if(session('success'))
-                <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
-                    <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
-                </div>
-            @endif
-
             {{-- Header Card --}}
             <div class="dash-header-card mb-4">
                 <div class="dash-header-card-content">
@@ -84,11 +78,11 @@
                                             @endif
                                         </td>
                                         <td class="text-center align-middle">
-                                            <div class="d-flex justify-content-center gap-1">
-                                                <a href="{{ route('former-principals.edit', $principal->id) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit"></i></a>
+                                            <div class="d-flex justify-content-center flex-wrap gap-1">
+                                                <a href="{{ route('former-principals.edit', $principal->id) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit" aria-hidden="true"></i> Ubah</a>
                                                  <form action="{{ route('former-principals.destroy', $principal->id) }}" method="POST" class="d-inline" id="delete-form-{{ $principal->id }}" onsubmit="return confirmDelete('delete-form-{{ $principal->id }}')">
                                                      @csrf @method('DELETE')
-                                                     <button type="submit" class="btn btn-sm btn-danger" title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                                                     <button type="submit" class="btn btn-sm btn-danger" title="Hapus"><i class="fas fa-trash-alt" aria-hidden="true"></i> Hapus</button>
                                                  </form>
                                             </div>
                                         </td>

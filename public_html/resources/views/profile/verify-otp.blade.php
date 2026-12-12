@@ -26,12 +26,6 @@
                                 </div>
                             @endif
 
-                            @if (session('error'))
-                                <div class="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger mb-4" role="alert">
-                                    <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
-                                </div>
-                            @endif
-
                             <form method="POST" action="{{ route('password.otp.verify') }}">
                                 @csrf
 
