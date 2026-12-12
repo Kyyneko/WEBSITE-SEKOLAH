@@ -1,7 +1,7 @@
 # Website Resmi UPT SPF SMPN 14 BULUKUMBA 🏫
 
-[![Laravel](https://img.shields.io/badge/Laravel-10.x-FF2D20?style=flat&logo=laravel&logoColor=white)](https://laravel.com/)
-[![PHP](https://img.shields.io/badge/PHP-%5E8.1-777BB4?style=flat&logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat&logo=laravel&logoColor=white)](https://laravel.com/)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4.1-777BB4?style=flat&logo=php&logoColor=white)](https://www.php.net/)
 [![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=flat&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Vite](https://img.shields.io/badge/Vite-Bundler-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 
@@ -78,9 +78,9 @@ Sistem dilengkapi dengan helper [ImageOptimizer.php](file:///e:/Project/WEBSITE-
 
 ## 🧱 Teknologi yang Digunakan
 
-* **Backend**: PHP >= 8.1, **Laravel 10.x** (Eloquent, Middleware, Auth Guard)
+* **Backend** menggunakan PHP 8.4.1 atau lebih baru dalam seri 8.x dan Laravel 13.
 * **Database**: SQLite (default aktif untuk performa cepat di lokal), MySQL (siap migrasi)
-* **Frontend**: Laravel Blade, Vite Bundler, Vanilla CSS (Premium design tokens), Bootstrap 5 (Responsive utilities), AOS (Animate on Scroll), Alpine.js
+* **Frontend** menggunakan Blade, Vite 8, Tailwind CSS 4, Bootstrap 5, AOS, dan Alpine.js. Workflow build menggunakan Node.js 26 LTS.
 * **Storage**: Disk `public` lokal (dengan folder terhubung ke `public/storage`), disk `google` (siap pakai)
 
 ---
@@ -99,9 +99,11 @@ cd WEBSITE-SEKOLAH/public_html
 composer install
 
 # Install package npm & build assets
-npm install
+npm ci
 npm run build
 ```
+
+Workflow deploy berjalan otomatis saat perubahan di-push ke `main`. Sebelum push, pastikan domain di DomaiNesia menggunakan PHP 8.4.1 atau lebih baru.
 
 ### 3. Konfigurasi Environment (`.env`)
 Salin file `.env.example` menjadi `.env`:

@@ -14,31 +14,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-    <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="dns-prefetch" href="https://kit.fontawesome.com">
 
     {{-- Bootstrap CSS --}}
-    <link 
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
-        rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-        crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 
     {{-- Trix Editor CSS --}}
-    <link 
-        rel="stylesheet" 
-        type="text/css" 
-        href="https://unpkg.com/trix@2.0.8/dist/trix.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/trix@2.1.21/dist/trix.css"
+          integrity="sha384-oAhj/VjSAPg5z2AnFhyneewQ4UryiDlQ/9ad+mL4XWBj7N1oG6QplSzVzcddlmPA" crossorigin="anonymous">
 
     {{-- SweetAlert2 CSS --}}
-    <link 
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.min.css"
+          integrity="sha384-dCW5imOdApH6OwpFau8cZNKjqVbJYnCA5q+8YsMYP3XwXKsV6Jfz1u6MZLnXaBsS" crossorigin="anonymous">
 
     {{-- AOS (Animate On Scroll) CSS --}}
-    <link 
-        rel="stylesheet" 
-        href="https://unpkg.com/aos@next/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+          integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
 
     {{-- Google Fonts --}}
     <link 
@@ -46,12 +37,8 @@
         rel="stylesheet">
 
     {{-- Font Awesome --}}
-    <link 
-        rel="stylesheet" 
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" 
-        referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
 
     {{-- Vite Assets --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -1006,30 +993,21 @@
     {{-- Sidebar Overlay (Mobile) --}}
     <div class="dash-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-    {{-- jQuery (if needed for Bootstrap components) --}}
-    <script 
-        src="https://code.jquery.com/jquery-3.7.1.min.js"
-        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-        crossorigin="anonymous"></script>
+    {{-- jQuery --}}
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js"
+            integrity="sha384-UGSi5euAzE1p4sK41+yKs3vtdPcidmaW6fY2NUITZkjIPyMVUUYB/BV4A5Oa8uu2" crossorigin="anonymous"></script>
 
     {{-- Bootstrap JS Bundle --}}
-    <script 
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 
     {{-- Trix Editor JS --}}
-    <script 
-        type="text/javascript" 
-        src="https://unpkg.com/trix@2.0.8/dist/trix.umd.min.js"></script>
-
-    {{-- Font Awesome --}}
-    <script 
-        src="https://kit.fontawesome.com/eef377116d.js" 
-        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/trix@2.1.21/dist/trix.umd.min.js"
+            integrity="sha384-tdgBGjrUQ25wuNt/6uNlJ/ldHujsA2vDcqG4B5O+6AM5PAz4dS0HeQ9StWQLUBqo" crossorigin="anonymous"></script>
 
     {{-- AOS (Animate On Scroll) JS --}}
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
+            integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
     <script>
         // Initialize AOS with custom settings
         AOS.init({
@@ -1041,7 +1019,8 @@
     </script>
 
     {{-- SweetAlert2 JS --}}
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.min.js"
+            integrity="sha384-3pD12cc9u27d/2O+U/2GRTd0qIzk7MY7yC3zJ/gJIUpueWR5T+BZ8h4hns7d3Ajw" crossorigin="anonymous"></script>
 
     {{-- Global JavaScript Utilities --}}
     <script>
