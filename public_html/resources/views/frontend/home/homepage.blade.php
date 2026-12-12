@@ -115,7 +115,29 @@
     }
 
     @media (max-width: 576px) {
+        #carouselExampleFade,
+        #carouselExampleFade .carousel-inner img {
+            height: clamp(320px, 88vw, 370px);
+        }
+
+        .float-text h1 {
+            font-size: clamp(1.45rem, 6.2vw, 1.9rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .float-text h2 {
+            font-size: clamp(0.95rem, 4vw, 1.1rem);
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
         .float-text p { display: none; }
+
+        .float-text .btn-hero {
+            padding: 0.7rem 1.25rem;
+        }
+
+        .hero-wave svg { height: 26px; }
     }
 
     .overlay {
@@ -140,7 +162,11 @@
     .statistic-item {
         background: var(--gradient-primary);
         border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
         padding: 1.75rem 1.25rem;
+        box-shadow: var(--shadow-lg);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         text-align: center;
         position: relative;
@@ -179,6 +205,39 @@
     .statistic-item h4 {
         font-size: 2rem;
         font-weight: 800;
+        margin-top: auto;
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 575.98px) {
+        .section-statistics {
+            margin-top: 0;
+            padding: 0.75rem 0 1.25rem;
+        }
+
+        .statistic-item {
+            padding: 0.75rem 0.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .statistic-item .stat-icon {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .statistic-item h3 {
+            display: grid;
+            place-items: center;
+            min-height: 2.5em;
+            overflow-wrap: anywhere;
+            font-size: clamp(0.6875rem, 2.8vw, 0.8125rem);
+            line-height: 1.25;
+            letter-spacing: 0;
+        }
+
+        .statistic-item h4 {
+            font-size: clamp(1.25rem, 5vw, 1.5rem);
+        }
     }
 
     /* ============================
@@ -539,13 +598,15 @@
        RESPONSIVE
     ============================ */
     @media (max-width: 768px) {
-        .statistic-item { margin-bottom: 0.75rem; }
-
         .section-description,
         .section-article,
         .section-ads { padding: 3.5rem 0; }
 
         .article-carousel { padding: 1.25rem; }
+    }
+
+    @media (max-width: 575.98px) {
+        .section-features { padding-top: 2.5rem; }
     }
 </style>
 @endsection
@@ -561,7 +622,7 @@
                 {{ $settings->hero_description }}
             </p>
             <a href="{{ url('/profil') }}" class="btn-hero">
-                Kenali Lebih Dekat &raquo;
+                Profil Sekolah
             </a>
         </div>
 
@@ -594,24 +655,24 @@
     {{-- Statistics --}}
     <section class="section-statistics">
         <div class="container">
-            <div class="row justify-content-center g-3">
-                <div class="col-6 col-sm-4 col-md-3" data-aos="fade-up" data-aos-delay="0">
-                    <div class="text-light statistic-item shadow">
-                        <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div class="row justify-content-center gx-2 gx-sm-3">
+                <div class="col-4 col-md-3">
+                    <div class="text-light statistic-item">
+                        <div class="stat-icon" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i></div>
                         <h3>Tenaga Pendidik</h3>
                         <h4 class="fw-bold">{{ \App\Models\User::where('role', 'teacher')->count() ?: 24 }}</h4>
                     </div>
                 </div>
-                <div class="col-6 col-sm-4 col-md-3" data-aos="fade-up" data-aos-delay="100">
-                    <div class="text-light statistic-item shadow">
-                        <div class="stat-icon"><i class="fas fa-users-cog"></i></div>
+                <div class="col-4 col-md-3">
+                    <div class="text-light statistic-item">
+                        <div class="stat-icon" aria-hidden="true"><i class="fas fa-users-cog"></i></div>
                         <h3>Tenaga Kependidikan</h3>
                         <h4 class="fw-bold">{{ $settings->jumlah_staff ?? 12 }}</h4>
                     </div>
                 </div>
-                <div class="col-6 col-sm-4 col-md-3" data-aos="fade-up" data-aos-delay="200">
-                    <div class="text-light statistic-item shadow">
-                        <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                <div class="col-4 col-md-3">
+                    <div class="text-light statistic-item">
+                        <div class="stat-icon" aria-hidden="true"><i class="fas fa-user-graduate"></i></div>
                         <h3>Peserta Didik</h3>
                         <h4 class="fw-bold">{{ $settings->jumlah_siswa ?? 380 }}</h4>
                     </div>
