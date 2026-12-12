@@ -1,39 +1,44 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
+@extends('layouts.auth')
 
-        <!-- Password Reset Token -->
+@section('title', 'Atur ulang kata sandi')
+
+@section('content')
+    <div class="auth-header">
+        <h1>Atur ulang kata sandi</h1>
+        <p>Buat kata sandi baru untuk akun sekolah Anda.</p>
+    </div>
+
+    <form class="auth-form" method="POST" action="{{ route('password.store') }}">
+        @csrf
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="auth-field">
+            <label for="email">Email</label>
+            <input class="auth-input" id="email" name="email" type="email" value="{{ old('email', $request->email) }}"
+                   autocomplete="username" autocapitalize="none" spellcheck="false" required
+                   @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+            @error('email')
+                <p class="auth-error" id="email-error" role="alert">{{ $message }}</p>
+            @enderror
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div class="auth-field">
+            <label for="password">Kata sandi baru</label>
+            <input class="auth-input" id="password" name="password" type="password" autocomplete="new-password" required
+                   @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+            @error('password')
+                <p class="auth-error" id="password-error" role="alert">{{ $message }}</p>
+            @enderror
         </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        <div class="auth-field">
+            <label for="password_confirmation">Konfirmasi kata sandi baru</label>
+            <input class="auth-input" id="password_confirmation" name="password_confirmation" type="password"
+                   autocomplete="new-password" required>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
+        <button class="auth-submit" type="submit">Simpan kata sandi baru</button>
     </form>
-</x-guest-layout>
+
+    <a class="auth-back" href="{{ route('login') }}">Kembali ke halaman masuk</a>
+@endsection

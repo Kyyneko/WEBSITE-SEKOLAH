@@ -1,28 +1,32 @@
-<x-guest-layout>
-    <h1 class="text-center p-4 text-justify" style="font-weight: 800;font-size:30px">LUPA PASSWORD
-    </h1>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Lupa password? tidak masalah. masukkan email yang terdaftar pada website lalu tekan tombol "EMAIL PASSWORD RESET LINK" lalu ke gmail dari email yang anda masukkan untuk merest password') }}
+@extends('layouts.auth')
+
+@section('title', 'Lupa kata sandi')
+
+@section('content')
+    <div class="auth-header">
+        <h1>Lupa kata sandi?</h1>
+        <p>Masukkan email akun sekolah untuk meminta tautan reset kata sandi.</p>
     </div>
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    @if (session('status'))
+        <p class="auth-feedback" role="status">{{ session('status') }}</p>
+    @endif
 
-    <form method="POST" action="{{ route('password.email') }}">
+    <form class="auth-form" method="POST" action="{{ route('password.email') }}">
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required
-                autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="auth-field">
+            <label for="email">Email</label>
+            <input class="auth-input" id="email" name="email" type="email" value="{{ old('email') }}"
+                   autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="255" required
+                   @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+            @error('email')
+                <p class="auth-error" id="email-error" role="alert">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
+        <button class="auth-submit" type="submit">Kirim tautan reset</button>
     </form>
-</x-guest-layout>
+
+    <a class="auth-back" href="{{ route('login') }}">Kembali ke halaman masuk</a>
+@endsection
